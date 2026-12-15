@@ -9,7 +9,6 @@ export class ArenaTimer {
     this.globalRemainingSec = 0;
     this.globalInterval = null;
   }
-
   startQuestion() {
     this.stopQuestion();
     this.qStartMs = performance.now();
@@ -20,18 +19,11 @@ export class ArenaTimer {
       this.onQuestionTick?.(this.qElapsedSec);
     }, 250);
   }
-
   stopQuestion() {
-    if (this.qInterval) {
-      clearInterval(this.qInterval);
-      this.qInterval = null;
-    }
-    if (this.qStartMs > 0) {
-      this.qElapsedSec = Math.max(1, Math.round((performance.now() - this.qStartMs) / 1000));
-    }
+    if (this.qInterval) { clearInterval(this.qInterval); this.qInterval = null; }
+    if (this.qStartMs > 0) this.qElapsedSec = Math.max(1, Math.round((performance.now() - this.qStartMs) / 1000));
     return this.qElapsedSec;
   }
-
   startGlobal(totalSeconds) {
     this.stopGlobal();
     this.globalRemainingSec = totalSeconds;
@@ -48,16 +40,6 @@ export class ArenaTimer {
       }
     }, 1000);
   }
-
-  stopGlobal() {
-    if (this.globalInterval) {
-      clearInterval(this.globalInterval);
-      this.globalInterval = null;
-    }
-  }
-
-  stopAll() {
-    this.stopQuestion();
-    this.stopGlobal();
-  }
+  stopGlobal() { if (this.globalInterval) { clearInterval(this.globalInterval); this.globalInterval = null; } }
+  stopAll() { this.stopQuestion(); this.stopGlobal(); }
 }

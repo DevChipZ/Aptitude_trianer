@@ -6,7 +6,6 @@ export class Scratchpad {
     this.penColor = '#38bdf8';
     this.bindEvents();
   }
-
   resize() {
     const rect = this.canvas.parentElement.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
@@ -19,22 +18,15 @@ export class Scratchpad {
     this.ctx.lineWidth = 2.5;
     this.ctx.strokeStyle = this.penColor;
   }
-
-  setColor(color) {
-    this.penColor = color;
-    this.ctx.strokeStyle = color;
-  }
-
+  setColor(color) { this.penColor = color; this.ctx.strokeStyle = color; }
   clear() {
     const rect = this.canvas.parentElement.getBoundingClientRect();
     this.ctx.clearRect(0, 0, rect.width, rect.height);
   }
-
   getPos(e) {
     const rect = this.canvas.getBoundingClientRect();
     return { x: e.clientX - rect.left, y: e.clientY - rect.top };
   }
-
   bindEvents() {
     this.canvas.addEventListener('pointerdown', (e) => {
       this.drawing = true;

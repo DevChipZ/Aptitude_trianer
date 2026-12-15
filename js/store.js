@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'aptiforge_arcade_v2';
+const STORAGE_KEY = 'aptiforge_arcade_v3';
 
 const defaultState = {
   theme: 'dark',
@@ -102,7 +102,7 @@ export class ProgressStore {
 
     const mult = isCorrect ? getComboMultiplier(currentCombo) : 0;
     const speedBonus = isCorrect && timeSec <= targetSeconds ? 10 : 0;
-    const earnedXp = isCorrect ? Math.round(15 * mult) + speedBonus : 2; // participation XP
+    const earnedXp = isCorrect ? Math.round(15 * mult) + speedBonus : 2;
     this.state.xp += earnedXp;
 
     if (!this.state.topics[topicId]) {

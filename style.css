@@ -51,3 +51,69 @@ html.dark .mobile-nav-btn.active {
     transform: translateY(0);
   }
 }
+
+/* ==================== HERO INTERACTIVE ILLUSTRATION ANIMATIONS ==================== */
+.hero-art-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.hero-art-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: #38bdf8;
+  box-shadow: 0 24px 48px -12px rgba(56, 189, 248, 0.28);
+}
+
+.art-orbit-slow {
+  animation: spinOrbit 26s linear infinite;
+}
+
+.art-orbit-reverse {
+  animation: spinOrbitReverse 20s linear infinite;
+}
+
+.hero-art-card:hover .art-orbit-slow {
+  animation-duration: 7s;
+}
+
+.hero-art-card:hover .art-orbit-reverse {
+  animation-duration: 5s;
+}
+
+.art-bar-fill {
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), fill 0.3s ease;
+}
+
+.hero-art-card:hover .art-bar-fill {
+  width: 210px;
+  fill: #38bdf8;
+}
+
+.art-float-1, .art-float-2, .art-float-3, .art-float-4 {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hero-art-card:hover .art-float-1 {
+  transform: translate(-6px, -6px) scale(1.06);
+}
+
+.hero-art-card:hover .art-float-2 {
+  transform: translate(6px, -6px) scale(1.06);
+}
+
+.hero-art-card:hover .art-float-3 {
+  transform: translate(-6px, 6px) scale(1.06);
+}
+
+.hero-art-card:hover .art-float-4 {
+  transform: translate(6px, 6px) scale(1.06);
+}
+
+@keyframes spinOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinOrbitReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}

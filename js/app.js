@@ -10,7 +10,7 @@ const scratchpad = new Scratchpad(document.getElementById('scratchpad-canvas'));
 let activeCheatFilter = 'all';
 
 let session = {
-  mode: 'practice', // 'practice' | 'sprint' | 'mock'
+  mode: 'practice',
   topicId: 'percentages',
   mockId: null,
   negativeMarking: false,
@@ -69,7 +69,6 @@ function updateComboBadge() {
   badge.textContent = `🔥 Combo ${session.combo} • ${mult}x`;
 }
 
-// ==================== THEME & NAVIGATION ====================
 function applyTheme(theme) {
   const html = document.documentElement;
   const icon = document.getElementById('theme-icon');
@@ -109,7 +108,6 @@ function showView(viewName) {
   if (viewName === 'sprint') startSprint();
 }
 
-// ==================== RENDERERS ====================
 function renderHomeStats() {
   const s = store.state;
   const rank = getRankFromXp(s.xp);
@@ -346,7 +344,6 @@ function renderAnalytics() {
   });
 }
 
-// ==================== GAMEPLAY MODES ====================
 function startPractice(topicId = 'percentages') {
   const diff = topicId === 'mixed' ? 'medium' : store.getTopicDifficulty(topicId);
   session = {
@@ -555,7 +552,6 @@ function handleOptionSelect(optIdx) {
     return;
   }
 
-  // Practice mode: reveal Cheat Code + Standard Method
   const drawer = document.getElementById('solution-drawer');
   const statusBadge = document.getElementById('solution-status-badge');
   const speedVerdict = document.getElementById('solution-speed-verdict');
@@ -742,6 +738,7 @@ document.querySelectorAll('[data-nav]').forEach((btn) => {
 });
 
 document.getElementById('hero-start-sprint').addEventListener('click', () => showView('sprint'));
+document.getElementById('hero-interactive-card')?.addEventListener('click', () => showView('sprint'));
 document.getElementById('start-mixed-practice').addEventListener('click', () => startPractice('mixed'));
 document.getElementById('next-question-btn').addEventListener('click', advanceQuestion);
 
@@ -787,7 +784,6 @@ document.getElementById('reset-stats-btn').addEventListener('click', () => {
   renderHomeStats();
 });
 
-// Scratchpad
 const scratchModal = document.getElementById('scratchpad-modal');
 function openScratchpad() {
   scratchModal.classList.remove('hidden');
@@ -807,7 +803,6 @@ document.querySelectorAll('.pen-color-btn').forEach((btn) => {
   btn.addEventListener('click', () => scratchpad.setColor(btn.dataset.penColor));
 });
 
-// Keyboard Shortcuts
 document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
