@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'aptiforge_arcade_v4';
+const STORAGE_KEY = 'aptiforge_studio_v5';
 const defaultState = { theme: 'dark', streak: 0, lastActiveDate: null, xp: 0, bestCombo: 0, bestSprintScore: 0, totalSolved: 0, totalCorrect: 0, totalTimeSec: 0, topics: {} };
 function getTodayStr() { return new Date().toISOString().slice(0, 10); }
 function getYesterdayStr() { const d = new Date(); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); }

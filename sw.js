@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aptiforge-arcade-v4';
+const CACHE_NAME = 'aptiforge-studio-v5';
 const ASSETS = [
   './', './index.html', './style.css', './manifest.json',
   './assets/icon-192.png', './assets/icon-512.png',

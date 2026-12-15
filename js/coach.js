@@ -1,56 +1,56 @@
-// Pip — Original Pocket Cyber-Goggle Lab Gremlin Coach (Zero-dependency animated SVG + reactive quips)
+// Webby — Friendly 8-Legged Cyber-Weaver Spider Coach (Zero-dependency animated SVG + reactive quips)
 
 const QUIPS = {
   home: [
-    "Yo! Tap me anytime for a 10-second placement cheat code!",
-    "Campus & passed-out squad: learn 2 cheat cards before running the 60s Sprint!",
-    "Don't do 3-minute school equations—let's snipe options in 15 seconds.",
+    "Hey! I'm Webby—I spin 15-second shortcut webs so you don't get stuck in 3-minute math traps!",
+    "Campus placing & yearly passed-out squad: grab 2 cheat cards first, then hit the 60s Sprint!",
+    "Tap my legs or hit 'Tip ⚡' anytime for a fast placement shortcut.",
   ],
   cheats: [
-    "Spot the Trigger Clue first! Once you see it, the formula takes 5 seconds.",
-    "Read the cheat, then hit 'Practice Cheat Now' to lock it into muscle memory!",
+    "Look for the Trigger Clue first—once you spot the pattern, the shortcut web snaps into place!",
+    "Tap 'Practice Cheat Now' on any card to test the trick on fresh numbers right away.",
   ],
   topics: [
-    "Solve 3 questions faster than the target clock and I'll level up the stage!",
-    "Use the Rough Pad (S key) for quick ratio splits.",
+    "Chain 3 fast answers under target time and I'll boost the stage difficulty!",
+    "Need rough work? Hit 'Rough Pad' (or press S on desktop) to sketch ratios cleanly.",
   ],
   mocks: [
-    "Boss Run rules: skip 90-second traps, grab easy marks first, watch negative marking!",
+    "Boss Run tip: lock in fast points early, skip slow traps, and watch -0.25 negative marking if toggled on!",
   ],
   stats: [
-    "Any topic flagged 'Time-Trap' means your accuracy is good—you just need the cheat code!",
+    "Any topic marked 'Time-Trap' means you know the concept—just use the 15s cheat web to go faster!",
   ],
   arenaStart: [
-    "Clock's ticking! Look for option elimination before calculating everything.",
-    "Beat the target seconds for bonus XP and combo charge!",
+    "Clock's live! Spot elimination clues before doing heavy arithmetic.",
+    "Beat the target seconds to charge your combo multiplier!",
   ],
   correctFast: [
-    "BOOM! Faster than the placement cutoff clock! ⚡",
-    "Clean snipe! That's 15-second cheat code speed right there!",
-    "Combo charged! Keep that pace and recruiters won't know what hit 'em!",
+    "Web-sniped! Under target time with clean accuracy! 🕸️⚡",
+    "Lightning fast! That's real placement-round speed!",
+    "Combo spinning higher! Keep locking in those fast hits!",
   ],
   correctSlow: [
-    "Right answer—now check the green Cheat Code box below to cut that time in half!",
-    "Accuracy locked! Next one, use the shortcut trick to beat the target clock.",
+    "Right answer! Check the Cheat Code box below to cut that solve time way down next time.",
+    "Accuracy nailed! Now try the 15-second shortcut trick on the next one.",
   ],
   wrong: [
-    "No stress—read the 15-Second Cheat Code below so that trap never catches you twice!",
-    "Shake it off! Check the Trigger Clue in the solution drawer.",
+    "No worries—even master weavers miss a thread! Check the 15-Second Cheat Code below.",
+    "Read the Trigger Clue in the solution drawer and you'll catch it next round!",
   ],
   sprintHit: [
-    "ZAP! Keep chaining! 🔥",
-    "Speed demon mode! Next!",
-    "Clean hit! Don't blink!",
+    "SNAP! Combo climbing! 🕸️",
+    "Fast web-strike! Next!",
+    "Clean hit—keep rolling!",
   ],
   sprintMiss: [
-    "Combo reset—stay cool, eyes on the numbers!",
+    "Thread snapped—combo reset! Stay sharp on the next one!",
   ],
   tapped: [
-    "Cheat Tip: For ±X% at the same selling price, it's ALWAYS (X²/100)% loss!",
-    "Cheat Tip: Memorize 3/8 = 37.5% and 5/8 = 62.5%—saves 20 seconds every test!",
-    "Cheat Tip: In Coding-Decoding, check ONLY the first and last letters first!",
-    "Cheat Tip: Cancel opposite North/South and East/West walks before using Pythagoras!",
-    "Cheat Tip: CP : MP = (100 - Discount%) : (100 + Profit%). One line, zero algebra!",
+    "Spider Tip: Two items sold at the same SP with +X% and -X% = ALWAYS (X²/100)% net loss!",
+    "Spider Tip: 37.5% = 3/8 and 62.5% = 5/8. Convert to fractions first to save 20+ seconds!",
+    "Spider Tip: In Coding-Decoding, check the 1st and last letters first to knock out 3 options fast!",
+    "Spider Tip: Cancel opposite North/South & East/West steps first, then spot (3,4,5) or (6,8,10) triplets!",
+    "Spider Tip: CP : MP = (100 - Discount%) : (100 + Profit%). Skip intermediate SP equations!",
   ],
 };
 
@@ -58,124 +58,126 @@ function pick(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-export class PipCoach {
+export class SpiderCoach {
   constructor() {
     this.mood = 'idle'; // 'idle' | 'hyped' | 'thinking' | 'oops'
     this.tipIndex = 0;
-    this.muted = false;
-    this.container = null;
     this.bubbleEl = null;
+    this.speechEl = null;
     this.moodTagEl = null;
     this.avatarWrapEl = null;
+    this.mouthEl = null;
     this.mount();
   }
 
   mount() {
     const wrapper = document.createElement('div');
-    wrapper.id = 'pip-coach-dock';
-    wrapper.className = 'fixed bottom-20 md:bottom-6 right-3 sm:right-6 z-40 flex items-end gap-2.5 max-w-[330px] sm:max-w-sm pointer-events-none select-none';
+    wrapper.id = 'spider-coach-dock';
+    wrapper.className = 'fixed bottom-20 md:bottom-6 right-3 sm:right-6 z-40 flex items-end gap-2.5 max-w-[335px] sm:max-w-sm pointer-events-none select-none';
 
     wrapper.innerHTML = `
       <!-- Speech Bubble -->
-      <div id="pip-bubble" class="pointer-events-auto relative rounded-2xl rounded-br-sm border border-sky-500/40 bg-white/95 dark:bg-navycard/95 backdrop-blur-md px-3.5 py-2.5 shadow-xl text-xs leading-relaxed text-slate-800 dark:text-slate-100 transition-all duration-200">
+      <div id="spider-bubble" class="pointer-events-auto relative rounded-2xl rounded-br-sm border border-sky-500/40 bg-white/95 dark:bg-navycard/95 backdrop-blur-md px-3.5 py-2.5 shadow-2xl text-xs leading-relaxed text-slate-800 dark:text-slate-100 transition-all duration-200">
         <div class="flex items-center justify-between gap-2 mb-1">
-          <span id="pip-mood-tag" class="text-[10px] font-black uppercase tracking-wider text-sky-600 dark:text-electric">🤖 PIP • POCKET COACH</span>
+          <span id="spider-mood-tag" class="text-[10px] font-black uppercase tracking-wider text-sky-600 dark:text-electric">🕷️ WEBBY • CHEAT SPIDER</span>
           <div class="flex items-center gap-1">
-            <button id="pip-next-tip-btn" class="px-1.5 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 dark:text-electric text-[10px] font-bold" title="Ask Pip for a Cheat Tip">
+            <button id="spider-next-tip-btn" class="px-1.5 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 dark:text-electric text-[10px] font-bold" title="Ask Webby for a Cheat Tip">
               Tip ⚡
             </button>
-            <button id="pip-min-btn" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-[10px] font-bold" title="Minimize Speech Bubble">
+            <button id="spider-min-btn" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-[10px] font-bold" title="Minimize Speech Bubble">
               –
             </button>
           </div>
         </div>
-        <p id="pip-speech-text" class="font-medium">${QUIPS.home[0]}</p>
+        <p id="spider-speech-text" class="font-medium">${QUIPS.home[0]}</p>
       </div>
 
-      <!-- Animated Pill-Shaped Cyber-Goggle Gremlin ("Pip") -->
-      <button id="pip-avatar-btn" class="pointer-events-auto shrink-0 w-16 h-20 sm:w-20 sm:h-24 relative group focus:outline-none" title="Tap Pip for a quick shortcut tip!">
-        <div id="pip-avatar-anim" class="pip-creature pip-idle w-full h-full flex items-center justify-center">
-          <svg viewBox="0 0 120 145" class="w-full h-full drop-shadow-[0_10px_20px_rgba(56,189,248,0.35)]" xmlns="http://www.w3.org/2000/svg">
+      <!-- Friendly 8-Legged Cyber-Weaver Spider ("Webby") -->
+      <button id="spider-avatar-btn" class="pointer-events-auto shrink-0 w-20 h-20 sm:w-24 sm:h-24 relative group focus:outline-none" title="Tap Webby for a 15-second shortcut tip!">
+        <div id="spider-avatar-anim" class="spider-creature spider-idle w-full h-full flex items-center justify-center">
+          <svg viewBox="0 0 140 120" class="w-full h-full drop-shadow-[0_10px_22px_rgba(56,189,248,0.32)]" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="pipBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fde047" />
-                <stop offset="65%" stop-color="#f59e0b" />
-                <stop offset="100%" stop-color="#d97706" />
+              <linearGradient id="spiderShellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="55%" stop-color="#2563eb" />
+                <stop offset="100%" stop-color="#1e1b4b" />
               </linearGradient>
-              <linearGradient id="pipSuitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#0284c7" />
-                <stop offset="100%" stop-color="#1e3a8a" />
+              <linearGradient id="spiderAccentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#fbbf24" />
               </linearGradient>
             </defs>
 
-            <!-- Antenna Bolt -->
-            <line x1="60" y1="8" x2="60" y2="22" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
-            <circle class="pip-antenna-glow" cx="60" cy="7" r="5" fill="#38bdf8" />
+            <!-- Subtle Silk Thread Above -->
+            <line x1="70" y1="0" x2="70" y2="26" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="3 3" />
 
-            <!-- Little Arms -->
-            <path class="pip-arm-left" d="M 24 84 Q 8 74 12 60" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" />
-            <path class="pip-arm-right" d="M 96 84 Q 112 74 108 60" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" />
-
-            <!-- Little Boots -->
-            <ellipse cx="46" cy="133" rx="10" ry="6" fill="#0f172a" />
-            <ellipse cx="74" cy="133" rx="10" ry="6" fill="#0f172a" />
-
-            <!-- Pill Capsule Body -->
-            <rect x="24" y="20" width="72" height="108" rx="36" fill="url(#pipBodyGrad)" stroke="#fef08a" stroke-width="2" />
-
-            <!-- Cyber Tech Overalls / Jumpsuit -->
-            <path d="M 24 86 L 96 86 L 96 96 C 96 116 80 128 60 128 C 40 128 24 116 24 96 Z" fill="url(#pipSuitGrad)" />
-            <rect x="44" y="92" width="32" height="18" rx="5" fill="#0b1224" stroke="#38bdf8" stroke-width="1.5" />
-            <text x="60" y="104" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="bold" font-family="monospace">15s⚡</text>
-
-            <!-- Goggle Strap -->
-            <rect x="21" y="47" width="78" height="11" rx="4" fill="#1e293b" />
-
-            <!-- Twin Asymmetric Cyber Goggles -->
-            <circle cx="46" cy="53" r="16" fill="#0f172a" stroke="#94a3b8" stroke-width="4" />
-            <circle cx="75" cy="53" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="3.5" />
-
-            <!-- Eyes (Blink & react) -->
-            <g class="pip-eyes">
-              <circle cx="46" cy="53" r="8" fill="#ffffff" />
-              <circle cx="48" cy="53" r="4" fill="#05070e" />
-              <circle cx="49.5" cy="51" r="1.5" fill="#ffffff" />
-
-              <circle cx="75" cy="53" r="7" fill="#e0f2fe" />
-              <circle cx="74" cy="53" r="3.5" fill="#0284c7" />
-              <circle cx="75.5" cy="51" r="1.3" fill="#ffffff" />
+            <!-- 4 Left Articulated Legs -->
+            <g class="spider-legs-left">
+              <path d="M 46 56 Q 22 30 12 44 Q 24 54 44 62" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 44 65 Q 16 54 8 70 Q 22 74 43 72" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 45 75 Q 18 78 12 95 Q 26 92 47 82" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 50 83 Q 30 98 26 112 Q 38 104 54 88" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
             </g>
 
-            <!-- Mouth Expression (changes by mood via JS) -->
-            <path id="pip-mouth" d="M 48 74 Q 60 82 72 74" fill="none" stroke="#451a03" stroke-width="3.5" stroke-linecap="round" />
+            <!-- 4 Right Articulated Legs -->
+            <g class="spider-legs-right">
+              <path d="M 94 56 Q 118 30 128 44 Q 116 54 96 62" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 96 65 Q 124 54 132 70 Q 118 74 97 72" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 95 75 Q 122 78 128 95 Q 114 92 93 82" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 90 83 Q 110 98 114 112 Q 102 104 86 88" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <!-- Plump Friendly Spider Thorax & Abdomen -->
+            <ellipse cx="70" cy="66" rx="28" ry="25" fill="url(#spiderShellGrad)" stroke="#7dd3fc" stroke-width="2" />
+
+            <!-- Golden Hourglass / Cyber Chevron Badge on Back/Chest -->
+            <polygon points="70,74 62,82 78,82" fill="url(#spiderAccentGrad)" />
+            <polygon points="70,84 63,77 77,77" fill="url(#spiderAccentGrad)" />
+
+            <!-- Friendly Expressive Eyes (Blink & react) -->
+            <g class="spider-eyes">
+              <circle cx="58" cy="56" r="8.5" fill="#ffffff" />
+              <circle cx="59.5" cy="56" r="4.2" fill="#05070e" />
+              <circle cx="61" cy="54" r="1.6" fill="#ffffff" />
+
+              <circle cx="82" cy="56" r="8.5" fill="#ffffff" />
+              <circle cx="80.5" cy="56" r="4.2" fill="#05070e" />
+              <circle cx="82" cy="54" r="1.6" fill="#ffffff" />
+
+              <!-- Cute Mini Upper Side Eyes -->
+              <circle cx="47" cy="63" r="3" fill="#fde047" />
+              <circle cx="93" cy="63" r="3" fill="#fde047" />
+            </g>
+
+            <!-- Friendly Smile / Mood Mouth -->
+            <path id="spider-mouth" d="M 60 69 Q 70 76 80 69" fill="none" stroke="#fef08a" stroke-width="2.8" stroke-linecap="round" />
           </svg>
         </div>
       </button>
     `;
 
     document.body.appendChild(wrapper);
-    this.container = wrapper;
-    this.bubbleEl = document.getElementById('pip-bubble');
-    this.speechEl = document.getElementById('pip-speech-text');
-    this.moodTagEl = document.getElementById('pip-mood-tag');
-    this.avatarWrapEl = document.getElementById('pip-avatar-anim');
-    this.mouthEl = document.getElementById('pip-mouth');
+    this.bubbleEl = document.getElementById('spider-bubble');
+    this.speechEl = document.getElementById('spider-speech-text');
+    this.moodTagEl = document.getElementById('spider-mood-tag');
+    this.avatarWrapEl = document.getElementById('spider-avatar-anim');
+    this.mouthEl = document.getElementById('spider-mouth');
 
-    document.getElementById('pip-avatar-btn').addEventListener('click', () => {
+    document.getElementById('spider-avatar-btn').addEventListener('click', () => {
       this.bubbleEl.classList.remove('hidden');
       const tip = QUIPS.tapped[this.tipIndex % QUIPS.tapped.length];
       this.tipIndex += 1;
-      this.say(tip, 'hyped', '⚡ PIP CHEAT DROP');
+      this.say(tip, 'hyped', '🕸️ WEBBY • CHEAT DROP');
     });
 
-    document.getElementById('pip-next-tip-btn').addEventListener('click', (e) => {
+    document.getElementById('spider-next-tip-btn').addEventListener('click', (e) => {
       e.stopPropagation();
       const tip = QUIPS.tapped[this.tipIndex % QUIPS.tapped.length];
       this.tipIndex += 1;
-      this.say(tip, 'hyped', '⚡ PIP CHEAT DROP');
+      this.say(tip, 'hyped', '🕸️ WEBBY • CHEAT DROP');
     });
 
-    document.getElementById('pip-min-btn').addEventListener('click', (e) => {
+    document.getElementById('spider-min-btn').addEventListener('click', (e) => {
       e.stopPropagation();
       this.bubbleEl.classList.add('hidden');
     });
@@ -183,35 +185,30 @@ export class PipCoach {
 
   setMood(mood) {
     this.mood = mood;
-    this.avatarWrapEl.classList.remove('pip-idle', 'pip-hyped', 'pip-oops', 'pip-thinking');
-    this.avatarWrapEl.classList.add(`pip-${mood}`);
+    this.avatarWrapEl.classList.remove('spider-idle', 'spider-hyped', 'spider-oops', 'spider-thinking');
+    this.avatarWrapEl.classList.add(`spider-${mood}`);
 
     if (mood === 'hyped') {
-      // Big open excited grin
-      this.mouthEl.setAttribute('d', 'M 45 72 Q 60 87 75 72 Z');
-      this.mouthEl.setAttribute('fill', '#451a03');
+      this.mouthEl.setAttribute('d', 'M 58 68 Q 70 79 82 68 Z');
+      this.mouthEl.setAttribute('fill', '#fef08a');
     } else if (mood === 'oops') {
-      // Wavy squiggle mouth
-      this.mouthEl.setAttribute('d', 'M 47 77 Q 54 72 60 77 T 73 77');
+      this.mouthEl.setAttribute('d', 'M 60 72 Q 65 68 70 72 T 80 72');
       this.mouthEl.setAttribute('fill', 'none');
     } else if (mood === 'thinking') {
-      // Small concentrated o
-      this.mouthEl.setAttribute('d', 'M 55 75 A 5 4 0 1 0 65 75 A 5 4 0 1 0 55 75');
-      this.mouthEl.setAttribute('fill', '#451a03');
+      this.mouthEl.setAttribute('d', 'M 66 71 A 4 3.5 0 1 0 74 71 A 4 3.5 0 1 0 66 71');
+      this.mouthEl.setAttribute('fill', '#fef08a');
     } else {
-      // Friendly smirk
-      this.mouthEl.setAttribute('d', 'M 48 74 Q 60 82 72 74');
+      this.mouthEl.setAttribute('d', 'M 60 69 Q 70 76 80 69');
       this.mouthEl.setAttribute('fill', 'none');
     }
   }
 
-  say(text, mood = 'idle', tag = '🤖 PIP • POCKET COACH') {
+  say(text, mood = 'idle', tag = '🕷️ WEBBY • CHEAT SPIDER') {
     this.bubbleEl.classList.remove('hidden');
     this.moodTagEl.textContent = tag;
     this.speechEl.textContent = text;
     this.setMood(mood);
 
-    // Pop animation on bubble
     this.bubbleEl.classList.remove('scale-100');
     this.bubbleEl.classList.add('scale-[1.03]');
     setTimeout(() => {
@@ -221,37 +218,37 @@ export class PipCoach {
   }
 
   onViewChange(viewName) {
-    if (viewName === 'home') this.say(pick(QUIPS.home), 'idle', '🤖 PIP • ARCADE GUIDE');
-    else if (viewName === 'cheats') this.say(pick(QUIPS.cheats), 'hyped', '📖 PIP • CHEAT DOJO');
-    else if (viewName === 'topics') this.say(pick(QUIPS.topics), 'thinking', '🧠 PIP • STAGE COACH');
-    else if (viewName === 'mocks') this.say(pick(QUIPS.mocks), 'thinking', '🎯 PIP • BOSS BRIEFING');
-    else if (viewName === 'stats') this.say(pick(QUIPS.stats), 'idle', '📊 PIP • TELEMETRY');
+    if (viewName === 'home') this.say(pick(QUIPS.home), 'idle', '🕷️ WEBBY • ARCADE GUIDE');
+    else if (viewName === 'cheats') this.say(pick(QUIPS.cheats), 'hyped', '🕸️ WEBBY • CHEAT DOJO');
+    else if (viewName === 'topics') this.say(pick(QUIPS.topics), 'thinking', '🧠 WEBBY • STAGE COACH');
+    else if (viewName === 'mocks') this.say(pick(QUIPS.mocks), 'thinking', '🎯 WEBBY • BOSS RUNS');
+    else if (viewName === 'stats') this.say(pick(QUIPS.stats), 'idle', '📊 WEBBY • TELEMETRY');
   }
 
   onArenaStart(mode) {
     if (mode === 'sprint') {
-      this.say("60 seconds on the clock! Chain fast answers for 4x combo! ⚡", 'hyped', '🔥 PIP • SPRINT MODE');
+      this.say("60 seconds on the clock! Chain fast hits to charge 4x combo! 🕸️⚡", 'hyped', '🔥 WEBBY • SPRINT');
     } else {
-      this.say(pick(QUIPS.arenaStart), 'thinking', '⏱️ PIP • WATCHING CLOCK');
+      this.say(pick(QUIPS.arenaStart), 'thinking', '⏱️ WEBBY • CLOCK WATCH');
     }
   }
 
   onAnswer({ isCorrect, isFast, mode, combo }) {
     if (mode === 'sprint') {
       if (isCorrect) {
-        this.say(`${pick(QUIPS.sprintHit)} (${combo}x streak)`, 'hyped', '⚡ PIP • COMBO!');
+        this.say(`${pick(QUIPS.sprintHit)} (${combo}x streak)`, 'hyped', '⚡ WEBBY • COMBO!');
       } else {
-        this.say(pick(QUIPS.sprintMiss), 'oops', '💥 PIP • RESET');
+        this.say(pick(QUIPS.sprintMiss), 'oops', '🕸️ WEBBY • RESET');
       }
       return;
     }
 
     if (isCorrect && isFast) {
-      this.say(pick(QUIPS.correctFast), 'hyped', '🏆 PIP • SPEED BONUS!');
+      this.say(pick(QUIPS.correctFast), 'hyped', '🏆 WEBBY • SPEED HIT!');
     } else if (isCorrect) {
-      this.say(pick(QUIPS.correctSlow), 'thinking', '🐢 PIP • CHECK CHEAT');
+      this.say(pick(QUIPS.correctSlow), 'thinking', '🐢 WEBBY • CHEAT HINT');
     } else {
-      this.say(pick(QUIPS.wrong), 'oops', '💡 PIP • HINT BELOW');
+      this.say(pick(QUIPS.wrong), 'oops', '💡 WEBBY • CHECK BELOW');
     }
   }
 }

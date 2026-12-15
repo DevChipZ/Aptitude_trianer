@@ -3,13 +3,53 @@ import { CHEAT_LESSONS } from './cheats.js';
 import { ProgressStore, getRankFromXp, getComboMultiplier } from './store.js';
 import { ArenaTimer } from './timer.js';
 import { Scratchpad } from './scratchpad.js';
-import { PipCoach } from './coach.js';
+import { SpiderCoach } from './coach.js';
 
 const store = new ProgressStore();
 const scratchpad = new Scratchpad(document.getElementById('scratchpad-canvas'));
-const coach = new PipCoach();
+const coach = new SpiderCoach();
 
 let activeCheatFilter = 'all';
+let activeLoungeTab = 'quant';
+
+const LOUNGE_DATA = {
+  quant: {
+    badge: '⚡ QUANT SNIPERS',
+    title: 'Skip 3-Minute Equations With Ratio & Fraction Webs',
+    desc: 'Convert decimal percentages to fractions, apply CP:MP discount ratios in one step, and solve Time & Work using whole-number LCM tanks.',
+    bullets: [
+      '37.5% = 3/8 and 62.5% = 5/8 instant snap',
+      'CP : MP = (100 - D%) : (100 + P%) golden ratio',
+      'LCM tank method for workers & inlet/drain pipes',
+    ],
+    ctaTopic: 'percentages',
+    ctaLabel: 'Drill Quant Cheats →',
+  },
+  logic: {
+    badge: '🧩 PATTERN RADAR',
+    title: 'Spot Sequence Jumps & Code Traps Before Option Guessing',
+    desc: 'Check difference ladders and square offsets fast, snipe first/last letters in coded words, and cancel opposite directions before Pythagoras.',
+    bullets: [
+      '1st vs. 2nd difference ladder & n² ± k radar',
+      'First/last letter check + 27-rank mirror pairs',
+      'Cancel N/S & E/W walks before (3,4,5) / (6,8,10)',
+    ],
+    ctaTopic: 'numberSeries',
+    ctaLabel: 'Drill Logic Cheats →',
+  },
+  boss: {
+    badge: '🎯 CUTOFF BOSSES',
+    title: 'Simulate TCS NQT, Infosys & Accenture Clock Pressure',
+    desc: 'Build reflex speed in 60s Combo Sprints, then clear timed Company Boss Runs with optional -0.25 negative marking and speed diagnostics.',
+    bullets: [
+      '1.5x → 4x combo multipliers in 60-second sprints',
+      'Optional -0.25 negative marking toggle for realism',
+      'Flags "Time-Trap" topics where speed lags accuracy',
+    ],
+    ctaMock: 'tcs-nqt',
+    ctaLabel: 'Start TCS NQT Boss Run →',
+  },
+};
 
 let session = {
   mode: 'practice',
@@ -103,12 +143,57 @@ function showView(viewName) {
   updateTopHud();
   coach.onViewChange(viewName);
 
-  if (viewName === 'home') renderHomeStats();
+  if (viewName === 'home') {
+    renderHomeStats();
+    renderLoungePanel();
+  }
   if (viewName === 'cheats') renderCheatDojo();
   if (viewName === 'topics') renderTopicsGrid();
   if (viewName === 'mocks') renderMocksGrid();
   if (viewName === 'stats') renderAnalytics();
   if (viewName === 'sprint') startSprint();
+}
+
+function renderLoungePanel() {
+  document.querySelectorAll('[data-lounge-tab]').forEach((btn) => {
+    const isActive = btn.dataset.loungeTab === activeLoungeTab;
+    btn.className = isActive
+      ? 'lounge-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all bg-sky-600 dark:bg-electric text-white dark:text-obsidian'
+      : 'lounge-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300 hover:text-sky-500';
+  });
+
+  const item = LOUNGE_DATA[activeLoungeTab] || LOUNGE_DATA.quant;
+  const panel = document.getElementById('lounge-stage-panel');
+  if (!panel) return;
+
+  panel.innerHTML = `
+    <div class="lg:col-span-7 space-y-3">
+      <span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-electric">
+        ${item.badge}
+      </span>
+      <h3 class="text-xl sm:text-2xl font-extrabold">${item.title}</h3>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${item.desc}</p>
+      <div class="pt-1">
+        <button id="lounge-cta-btn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 dark:bg-electric dark:hover:bg-sky-300 text-white dark:text-obsidian font-extrabold text-xs transition-colors">
+          ${item.ctaLabel}
+        </button>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 space-y-2.5">
+      ${item.bullets.map((b, idx) => `
+        <div class="p-3.5 rounded-xl bg-white dark:bg-navycard border border-slate-200 dark:border-slate-800 flex items-center gap-3 text-xs font-semibold">
+          <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-500 font-black flex items-center justify-center shrink-0">0${idx + 1}</span>
+          <span>${b}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('lounge-cta-btn')?.addEventListener('click', () => {
+    if (item.ctaMock) startMock(item.ctaMock);
+    else startPractice(item.ctaTopic || 'percentages');
+  });
 }
 
 function renderHomeStats() {
@@ -712,7 +797,7 @@ function finishSession() {
   document.getElementById('report-avg-time').textContent = `${avgTime}s`;
   document.getElementById('report-verdict').textContent = `🔥 ${session.peakCombo}x Peak Combo`;
 
-  coach.say(`Run finished! ${accuracy}% accuracy at ${avgTime}s per question. Check any red items below!`, accuracy >= 70 ? 'hyped' : 'thinking', '🏁 PIP • DEBRIEF');
+  coach.say(`Run finished! ${accuracy}% accuracy at ${avgTime}s per question. Check any red threads below!`, accuracy >= 70 ? 'hyped' : 'thinking', '🏁 WEBBY • DEBRIEF');
 
   const reviewList = document.getElementById('report-review-list');
   reviewList.innerHTML = session.questions.map((q, i) => {
@@ -748,6 +833,13 @@ function finishSession() {
 
 document.querySelectorAll('[data-nav]').forEach((btn) => {
   btn.addEventListener('click', () => showView(btn.dataset.nav));
+});
+
+document.querySelectorAll('[data-lounge-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeLoungeTab = btn.dataset.loungeTab;
+    renderLoungePanel();
+  });
 });
 
 document.getElementById('hero-start-sprint').addEventListener('click', () => showView('sprint'));

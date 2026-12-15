@@ -38,15 +38,15 @@ html.dark .mobile-nav-btn.active {
 }
 
 .view-section {
-  animation: fadeIn 0.18s ease-out;
+  animation: fadeIn 0.22s ease-out;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ==================== HERO INTERACTIVE ILLUSTRATION ANIMATIONS ==================== */
+/* ==================== HERO INTERACTIVE CONSOLE ANIMATIONS ==================== */
 .hero-art-card {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
@@ -82,69 +82,84 @@ html.dark .mobile-nav-btn.active {
   to { transform: rotate(0deg); }
 }
 
-/* ==================== PIP MASCOT ANIMATIONS ==================== */
-.pip-creature {
-  transform-origin: bottom center;
+/* ==================== FRIENDLY SPIDER ("WEBBY") ANIMATIONS ==================== */
+.spider-creature {
+  transform-origin: center;
   transition: transform 0.2s ease;
 }
 
-.pip-creature:hover {
-  transform: scale(1.08) rotate(-3deg);
+.spider-creature:hover {
+  transform: scale(1.08);
 }
 
-.pip-idle {
-  animation: pipBob 2.6s ease-in-out infinite;
+.spider-idle {
+  animation: spiderFloat 2.8s ease-in-out infinite;
 }
 
-.pip-hyped {
-  animation: pipJump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+.spider-hyped {
+  animation: spiderBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
 }
 
-.pip-oops {
-  animation: pipWobble 0.45s ease-in-out 2;
+.spider-oops {
+  animation: spiderShake 0.45s ease-in-out 2;
 }
 
-.pip-thinking {
-  animation: pipTilt 1.8s ease-in-out infinite;
+.spider-thinking {
+  animation: spiderSway 2s ease-in-out infinite;
 }
 
-.pip-eyes {
-  transform-origin: 60px 53px;
-  animation: pipBlink 4.5s infinite;
+.spider-legs-left, .spider-legs-right {
+  transform-origin: 70px 68px;
 }
 
-.pip-antenna-glow {
-  animation: pipPulse 1.6s ease-in-out infinite;
+.spider-idle .spider-legs-left,
+.spider-thinking .spider-legs-left {
+  animation: legsWiggleLeft 2.2s ease-in-out infinite;
 }
 
-@keyframes pipBob {
-  0%, 100% { transform: translateY(0px) scaleY(1); }
-  50% { transform: translateY(-5px) scaleY(1.02); }
+.spider-idle .spider-legs-right,
+.spider-thinking .spider-legs-right {
+  animation: legsWiggleRight 2.2s ease-in-out infinite;
 }
 
-@keyframes pipJump {
-  0%, 100% { transform: translateY(0px) scale(1, 1); }
-  40% { transform: translateY(-16px) scale(0.95, 1.07); }
-  75% { transform: translateY(2px) scale(1.06, 0.94); }
+.spider-eyes {
+  transform-origin: 70px 56px;
+  animation: spiderBlink 4.2s infinite;
 }
 
-@keyframes pipWobble {
+@keyframes spiderFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes spiderBounce {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  40% { transform: translateY(-14px) scale(1.06); }
+  75% { transform: translateY(2px) scale(0.97); }
+}
+
+@keyframes spiderShake {
   0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-10deg); }
-  75% { transform: rotate(10deg); }
+  25% { transform: rotate(-9deg); }
+  75% { transform: rotate(9deg); }
 }
 
-@keyframes pipTilt {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
+@keyframes spiderSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
 }
 
-@keyframes pipBlink {
+@keyframes legsWiggleLeft {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3deg); }
+}
+
+@keyframes legsWiggleRight {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes spiderBlink {
   0%, 94%, 100% { transform: scaleY(1); }
   96% { transform: scaleY(0.1); }
-}
-
-@keyframes pipPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
 }

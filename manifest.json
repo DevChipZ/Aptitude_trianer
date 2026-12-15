@@ -1,7 +1,7 @@
 {
-  "name": "AptiForge Arcade — Placement & Passed-Out Speed Trainer",
+  "name": "AptiForge Studio — Placement & Passed-Out Speed Trainer",
   "short_name": "AptiForge",
-  "description": "Playful aptitude & logical reasoning trainer with Pip pocket coach & cheat code lessons.",
+  "description": "Aptitude & logical reasoning speed trainer with cheat code lessons & Webby the Spider coach.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
