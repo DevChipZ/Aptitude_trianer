@@ -4,7 +4,9 @@ import { ProgressStore, getRankFromXp, getComboMultiplier } from './store.js';
 import { ArenaTimer } from './timer.js';
 import { Scratchpad } from './scratchpad.js';
 import { SpiderCoach } from './coach.js';
+import { SpiderCoach } from './coach.js';
 
+const coach = new SpiderCoach();
 const store = new ProgressStore();
 const scratchpad = new Scratchpad(document.getElementById('scratchpad-canvas'));
 const coach = new SpiderCoach();
