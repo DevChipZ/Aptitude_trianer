@@ -1,165 +1,24 @@
-* {
-  -webkit-tap-highlight-color: transparent;
+.webby-hang { transform-origin: top center; transition: transform 0.25s ease; }
+.webby-idle { animation: webbyPendulum 3.4s ease-in-out infinite; }
+.webby-hyped { animation: webbyExcitedSwing 0.65s ease-in-out 2; }
+.webby-oops { animation: webbyWobble 0.5s ease-in-out 2; }
+.webby-thinking { animation: webbySlowSway 2.4s ease-in-out infinite; }
+
+@keyframes webbyPendulum {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
 }
-
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+@keyframes webbyExcitedSwing {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-12deg) scale(1.08); }
+  75% { transform: rotate(12deg) scale(1.08); }
 }
-
-.nav-btn.active {
-  background-color: #0284c7;
-  color: #ffffff;
-}
-
-html.dark .nav-btn.active {
-  background-color: #38bdf8;
-  color: #05070e;
-  font-weight: 700;
-}
-
-.mobile-nav-btn {
-  color: #64748b;
-}
-
-.mobile-nav-btn.active {
-  color: #0284c7;
-}
-
-html.dark .mobile-nav-btn.active {
-  color: #38bdf8;
-}
-
-.option-card {
-  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.option-card:active:not(:disabled) {
-  transform: scale(0.99);
-}
-
-.view-section {
-  animation: fadeIn 0.22s ease-out;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ==================== HERO INTERACTIVE CONSOLE ANIMATIONS ==================== */
-.hero-art-card {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-}
-
-.hero-art-card:hover {
-  transform: translateY(-4px) scale(1.015);
-  border-color: #38bdf8;
-  box-shadow: 0 24px 48px -12px rgba(56, 189, 248, 0.28);
-}
-
-.art-orbit-slow { animation: spinOrbit 26s linear infinite; }
-.art-orbit-reverse { animation: spinOrbitReverse 20s linear infinite; }
-.hero-art-card:hover .art-orbit-slow { animation-duration: 7s; }
-.hero-art-card:hover .art-orbit-reverse { animation-duration: 5s; }
-
-.art-bar-fill { transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), fill 0.3s ease; }
-.hero-art-card:hover .art-bar-fill { width: 210px; fill: #38bdf8; }
-
-.art-float-1, .art-float-2, .art-float-3, .art-float-4 {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.hero-art-card:hover .art-float-1 { transform: translate(-6px, -6px) scale(1.06); }
-.hero-art-card:hover .art-float-2 { transform: translate(6px, -6px) scale(1.06); }
-.hero-art-card:hover .art-float-3 { transform: translate(-6px, 6px) scale(1.06); }
-.hero-art-card:hover .art-float-4 { transform: translate(6px, 6px) scale(1.06); }
-
-@keyframes spinOrbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes spinOrbitReverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-/* ==================== FRIENDLY SPIDER ("WEBBY") ANIMATIONS ==================== */
-.spider-creature {
-  transform-origin: center;
-  transition: transform 0.2s ease;
-}
-
-.spider-creature:hover {
-  transform: scale(1.08);
-}
-
-.spider-idle {
-  animation: spiderFloat 2.8s ease-in-out infinite;
-}
-
-.spider-hyped {
-  animation: spiderBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
-}
-
-.spider-oops {
-  animation: spiderShake 0.45s ease-in-out 2;
-}
-
-.spider-thinking {
-  animation: spiderSway 2s ease-in-out infinite;
-}
-
-.spider-legs-left, .spider-legs-right {
-  transform-origin: 70px 68px;
-}
-
-.spider-idle .spider-legs-left,
-.spider-thinking .spider-legs-left {
-  animation: legsWiggleLeft 2.2s ease-in-out infinite;
-}
-
-.spider-idle .spider-legs-right,
-.spider-thinking .spider-legs-right {
-  animation: legsWiggleRight 2.2s ease-in-out infinite;
-}
-
-.spider-eyes {
-  transform-origin: 70px 56px;
-  animation: spiderBlink 4.2s infinite;
-}
-
-@keyframes spiderFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
-}
-
-@keyframes spiderBounce {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  40% { transform: translateY(-14px) scale(1.06); }
-  75% { transform: translateY(2px) scale(0.97); }
-}
-
-@keyframes spiderShake {
+@keyframes webbyWobble {
   0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-9deg); }
-  75% { transform: rotate(9deg); }
+  30% { transform: rotate(-9deg); }
+  70% { transform: rotate(9deg); }
 }
-
-@keyframes spiderSway {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
-}
-
-@keyframes legsWiggleLeft {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-3deg); }
-}
-
-@keyframes legsWiggleRight {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(3deg); }
-}
-
-@keyframes spiderBlink {
-  0%, 94%, 100% { transform: scaleY(1); }
-  96% { transform: scaleY(0.1); }
+@keyframes webbySlowSway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(3.5deg); }
 }
