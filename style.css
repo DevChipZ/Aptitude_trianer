@@ -1,161 +1,53 @@
-:root {
-  --bg-primary: #060913;
-  --bg-secondary: #0d1425;
-  --bg-card: #111a2e;
-  --bg-elevated: #17233d;
-  --border-color: #1e2d4a;
-  --border-strong: #2d436e;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --accent: #38bdf8;
-  --accent-hover: #0ea5e9;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --success: #10b981;
-  --success-soft: rgba(16, 185, 129, 0.15);
-  --warning: #f59e0b;
-  --warning-soft: rgba(245, 158, 11, 0.15);
-  --danger: #ef4444;
-  --danger-soft: rgba(239, 68, 68, 0.15);
-  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
-
-html.light-theme {
-  --bg-primary: #f4f7fb;
-  --bg-secondary: #ffffff;
-  --bg-card: #ffffff;
-  --bg-elevated: #eef3fa;
-  --border-color: #cbd5e1;
-  --border-strong: #94a3b8;
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --accent: #0284c7;
-  --accent-hover: #0369a1;
-  --accent-soft: rgba(2, 132, 199, 0.1);
-  --success: #059669;
-  --success-soft: rgba(5, 150, 105, 0.12);
-  --warning: #d97706;
-  --warning-soft: rgba(217, 119, 6, 0.12);
-  --danger: #dc2626;
-  --danger-soft: rgba(220, 38, 38, 0.12);
-  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
-}
-
 * {
-  box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  margin: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  transition: background-color 0.2s ease, color 0.2s ease;
-  overscroll-behavior-y: contain;
 }
 
-.qp-card {
-  background-color: var(--bg-card);
-  border: 1.5px solid var(--border-color);
-  border-radius: 16px;
-  box-shadow: var(--shadow-card);
-}
-
-.qp-card-hover {
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-
-.qp-card-hover:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.qp-btn-primary {
-  background: linear-gradient(135deg, #0284c7, #2563eb);
+.nav-btn.active {
+  background-color: #0284c7;
   color: #ffffff;
-  font-weight: 600;
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  transition: opacity 0.15s ease, transform 0.1s ease;
 }
 
-.qp-btn-primary:hover {
-  opacity: 0.94;
+html.dark .nav-btn.active {
+  background-color: #38bdf8;
+  color: #05070e;
+  font-weight: 700;
 }
 
-.qp-btn-primary:active {
-  transform: scale(0.98);
+.mobile-nav-btn {
+  color: #64748b;
 }
 
-.qp-btn-secondary {
-  background-color: var(--bg-elevated);
-  color: var(--text-primary);
-  border: 1.5px solid var(--border-color);
-  font-weight: 500;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+.mobile-nav-btn.active {
+  color: #0284c7;
 }
 
-.qp-btn-secondary:hover {
-  border-color: var(--accent);
+html.dark .mobile-nav-btn.active {
+  color: #38bdf8;
 }
 
-.option-btn {
-  min-height: 54px;
-  background-color: var(--bg-secondary);
-  border: 1.5px solid var(--border-color);
-  color: var(--text-primary);
-  border-radius: 12px;
-  transition: all 0.14s ease;
-  text-align: left;
+.option-card {
+  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.option-btn:hover:not(:disabled) {
-  border-color: var(--accent);
-  background-color: var(--accent-soft);
+.option-card:active:not(:disabled) {
+  transform: scale(0.99);
 }
 
-.option-btn.selected {
-  border-color: var(--accent);
-  background-color: var(--accent-soft);
-  box-shadow: 0 0 0 1px var(--accent);
+.view-section {
+  animation: fadeIn 0.18s ease-out;
 }
 
-.option-btn.correct {
-  border-color: var(--success) !important;
-  background-color: var(--success-soft) !important;
-  color: var(--text-primary) !important;
-}
-
-.option-btn.wrong {
-  border-color: var(--danger) !important;
-  background-color: var(--danger-soft) !important;
-  color: var(--text-primary) !important;
-}
-
-.nav-active {
-  color: var(--accent) !important;
-  background-color: var(--accent-soft);
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
-}
-
-@keyframes pulseFast {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
-}
-
-.combo-pop {
-  animation: pulseFast 0.25s ease-in-out;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

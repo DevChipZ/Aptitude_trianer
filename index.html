@@ -1,114 +1,455 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#060913" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>QuantPulse — Aptitude & Logical Reasoning Trainer</title>
+  <meta name="theme-color" content="#05070e" />
+  <meta name="description" content="AptiForge Arcade — Playful Aptitude & Logical Reasoning Trainer with Cheat Code Lessons, Combo Multipliers & Boss Runs" />
+  <title>AptiForge Arcade | Cheat Codes &amp; Speed Runs</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./assets/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05070e',
+            navycard: '#0b1224',
+            navysurface: '#111b36',
+            electric: '#38bdf8',
+          }
+        }
+      }
+    }
+  </script>
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body class="min-h-screen flex flex-col pb-20 md:pb-6">
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
 
-  <!-- Desktop & Mobile Top Header -->
-  <header class="sticky top-0 z-30 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]/95 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
-      <button data-nav="home" class="flex items-center gap-2.5 text-left focus:outline-none">
-        <img src="./assets/icon-192.png" alt="QuantPulse" class="w-8 h-8 rounded-lg border border-[var(--border-strong)]" />
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800/90 bg-white/90 dark:bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <button data-nav="home" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/40 flex items-center justify-center text-sky-500 dark:text-electric font-bold text-lg group-hover:rotate-6 transition-transform">
+          🕹️
+        </div>
         <div>
-          <span class="font-bold tracking-tight text-base sm:text-lg block leading-none">QuantPulse</span>
-          <span class="text-[11px] text-[var(--text-muted)] hidden sm:inline">Procedural Aptitude & Speed Trainer</span>
+          <span class="font-extrabold tracking-tight text-lg block leading-none">AptiForge <span class="text-xs font-black px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 ml-1">ARCADE</span></span>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Cheat Codes &amp; Speed Runs</span>
         </div>
       </button>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-1.5" id="desktop-nav">
-        <button data-nav="home" class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Home</button>
-        <button data-nav="sprint" class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">⚡ 60s Sprint</button>
-        <button data-nav="practice" class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Practice Topics</button>
-        <button data-nav="mocks" class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Company Mocks</button>
-        <button data-nav="stats" class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Speed Analytics</button>
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-navycard p-1 rounded-xl border border-slate-200 dark:border-slate-800">
+        <button data-nav="home" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">Arcade</button>
+        <button data-nav="cheats" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">Cheat Codes</button>
+        <button data-nav="sprint" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">60s Sprint</button>
+        <button data-nav="topics" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">Stages</button>
+        <button data-nav="mocks" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">Boss Runs</button>
+        <button data-nav="stats" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">Rank &amp; Stats</button>
       </nav>
 
-      <!-- Right Controls: Streak, Scratchpad, Install PWA, Theme -->
+      <!-- Right Controls -->
       <div class="flex items-center gap-2">
-        <div class="px-2.5 py-1 rounded-lg bg-[var(--warning-soft)] border border-[var(--warning)]/30 text-xs font-semibold flex items-center gap-1" title="Daily Practice Streak">
-          <span>🔥</span>
-          <span id="header-streak">0</span>
+        <div class="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-600 dark:text-electric text-xs font-extrabold" title="Player XP & Rank">
+          <span>✨</span>
+          <span id="header-xp">0 XP</span>
         </div>
 
-        <button id="toggle-scratchpad-btn" class="qp-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5" title="Open Rough-Work Scratchpad (Shortcut: S)">
+        <div id="header-streak" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-bold" title="Daily Streak">
+          <span>🔥</span>
+          <span id="streak-count">0</span>
+        </div>
+
+        <button id="toggle-scratchpad-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-navycard hover:border-sky-500 dark:hover:border-electric transition-colors" title="Rough Work Pad (Shortcut: S)">
           <span>✏️</span>
           <span class="hidden sm:inline">Rough Pad</span>
         </button>
 
-        <button id="install-pwa-btn" class="hidden qp-btn-primary px-2.5 py-1.5 rounded-lg text-xs font-semibold">
-          Install App
-        </button>
-
-        <button id="theme-toggle-btn" class="qp-btn-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm" title="Switch Dark / Light Theme">
-          ☀️
+        <button id="theme-toggle-btn" class="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navycard flex items-center justify-center text-sm hover:border-sky-500 dark:hover:border-electric transition-colors" title="Toggle Dark/Light Theme">
+          <span id="theme-icon">☀️</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 pb-6">
-    <div id="app-view"></div>
-  </main>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 pb-24 md:pb-10">
 
-  <!-- Rough-Work Scratchpad Drawer / Modal (Works on Mobile Touch & Desktop Mouse) -->
-  <div id="scratchpad-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-4">
-    <div class="qp-card w-full md:max-w-xl rounded-t-2xl md:rounded-2xl overflow-hidden flex flex-col">
-      <div class="px-4 py-3 border-b border-[var(--border-color)] flex items-center justify-between bg-[var(--bg-secondary)]">
-        <div class="flex items-center gap-2">
-          <span class="font-semibold text-sm">✏️ Rough-Work Scratchpad</span>
-          <span class="text-xs text-[var(--text-muted)]">(Finger / Mouse)</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button data-pad-color="#38bdf8" class="w-5 h-5 rounded-full bg-[#38bdf8] border-2 border-white"></button>
-          <button data-pad-color="#10b981" class="w-5 h-5 rounded-full bg-[#10b981] border border-white/40"></button>
-          <button data-pad-color="#f59e0b" class="w-5 h-5 rounded-full bg-[#f59e0b] border border-white/40"></button>
-          <button data-pad-color="#ef4444" class="w-5 h-5 rounded-full bg-[#ef4444] border border-white/40"></button>
-          <button id="pad-undo-btn" class="qp-btn-secondary px-2 py-1 rounded text-xs ml-1">Undo</button>
-          <button id="pad-clear-btn" class="qp-btn-secondary px-2 py-1 rounded text-xs">Clear</button>
-          <button id="close-scratchpad-btn" class="qp-btn-secondary px-2.5 py-1 rounded text-xs font-bold">✕</button>
+    <!-- ==================== VIEW 1: ARCADE LAUNCHPAD ==================== -->
+    <section id="view-home" class="view-section space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard p-6 md:p-8 relative overflow-hidden">
+        <div class="max-w-2xl space-y-3 relative z-10">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="player-rank-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+              🏅 Bronze Cadet
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-600 dark:text-electric border border-sky-500/25">
+              Combo Multipliers up to 4x • 12 Shortcut Cheat Codes
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+            Learn the <span class="text-sky-600 dark:text-electric">Cheat Codes</span>, Beat the Clock Like a Game
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            No boring textbook grind. Unlock 15-second shortcut cheat codes first, test them in 60-second combo sprints, and clear company boss runs with XP, streaks, and instant speed feedback.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button data-nav="cheats" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 dark:bg-electric dark:hover:bg-sky-300 text-white dark:text-obsidian font-extrabold text-sm shadow-lg shadow-sky-500/20 transition-all">
+              📖 Open Cheat Code Lessons
+            </button>
+            <button id="hero-start-sprint" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition-all">
+              ⚡ Play 60s Combo Sprint
+            </button>
+          </div>
         </div>
       </div>
-      <div class="bg-[var(--bg-primary)] relative">
-        <canvas id="scratchpad-canvas" class="w-full h-72 md:h-80 block cursor-crosshair touch-none"></canvas>
+
+      <!-- Player Arcade HUD Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Total XP</div>
+          <div id="home-stat-xp" class="text-2xl font-extrabold mt-1 text-sky-600 dark:text-electric">0</div>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Best Combo Streak</div>
+          <div id="home-stat-combo" class="text-2xl font-extrabold mt-1 text-amber-600 dark:text-amber-400">0x</div>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Sprint High Score</div>
+          <div id="home-stat-best-sprint" class="text-2xl font-extrabold mt-1 text-emerald-600 dark:text-emerald-400">0 pts</div>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Accuracy / Speed</div>
+          <div id="home-stat-acc-speed" class="text-2xl font-extrabold mt-1">0% • --</div>
+        </div>
+      </div>
+
+      <!-- 4 Playable Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl border border-sky-500/40 bg-white dark:bg-navycard flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 dark:text-electric flex items-center justify-center text-xl">📖</div>
+            <h2 class="text-base font-extrabold">Cheat Code Dojo</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+               Bite-sized shortcut cards + 1-click "Try This Cheat" mini-drills so you learn tricks in 30 seconds instead of long formulas.
+            </p>
+          </div>
+          <button data-nav="cheats" class="w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-electric border border-sky-500/30 font-bold text-xs transition-colors">
+            Learn Cheat Codes →
+          </button>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-xl">⚡</div>
+            <h2 class="text-base font-extrabold">60s Combo Sprint</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              Chain fast right answers to charge up <strong>1.5x → 2x → 3x → 4x</strong> score multipliers before the 60-second buzzer hits.
+            </p>
+          </div>
+          <button data-nav="sprint" class="w-full py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-bold text-xs transition-colors">
+            Start Sprint →
+          </button>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl">🧠</div>
+            <h2 class="text-base font-extrabold">Adaptive Stages</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              Infinite procedural levels across 6 topics. Fast streaks level-up difficulty automatically with full shortcut reveals.
+            </p>
+          </div>
+          <button data-nav="topics" class="w-full py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-700 dark:text-purple-300 border border-purple-500/30 font-bold text-xs transition-colors">
+            Pick Stage →
+          </button>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl">🎯</div>
+            <h2 class="text-base font-extrabold">Company Boss Runs</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              Timed placement gauntlets modeled on TCS NQT, Infosys, and Accenture with optional -0.25 negative marking.
+            </p>
+          </div>
+          <button data-nav="mocks" class="w-full py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold text-xs transition-colors">
+            Enter Boss Run →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CHEAT CODE DOJO (SEPARATE LESSONS) ==================== -->
+    <section id="view-cheats" class="view-section hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-electric">Shortcut Playbook</span>
+          <h2 class="text-2xl font-extrabold mt-0.5">Cheat Code Lessons (15-Second Tricks)</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Read the cheat rule, spot the trigger clue, check the worked example, and hit <strong>Practice Cheat</strong> to drill it immediately.</p>
+        </div>
+
+        <!-- Topic Filter Pills -->
+        <div id="cheat-filter-pills" class="flex flex-wrap gap-1.5">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <div id="cheats-grid" class="grid md:grid-cols-2 gap-4">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TOPIC STAGES ==================== -->
+    <section id="view-topics" class="view-section hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-extrabold">Procedural Topic Stages</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Infinite generated questions per topic. Beat target seconds to build combos and earn bonus XP.</p>
+        </div>
+        <button id="start-mixed-practice" class="px-4 py-2.5 rounded-xl bg-sky-600 dark:bg-electric text-white dark:text-obsidian font-bold text-sm">
+          🎲 Random Gauntlet
+        </button>
+      </div>
+
+      <div id="topics-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: COMPANY BOSS RUNS ==================== -->
+    <section id="view-mocks" class="view-section hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold">Company Placement Boss Runs</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Strict exam timers with full post-run speed and shortcut diagnostics.</p>
+        </div>
+        <label class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navycard text-xs font-semibold cursor-pointer">
+          <input type="checkbox" id="mock-negative-toggle" class="rounded accent-sky-500 w-4 h-4" />
+          <span>Enable -0.25 Negative Marking</span>
+        </label>
+      </div>
+
+      <div id="mocks-grid" class="grid md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: ACTIVE GAME ARENA ==================== -->
+    <section id="view-arena" class="view-section hidden space-y-4">
+      <!-- Top HUD Bar -->
+      <div class="p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <button id="arena-exit-btn" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-rose-500 hover:text-rose-500 transition-colors">
+            ← Exit
+          </button>
+          <div>
+            <div id="arena-mode-title" class="text-sm font-bold leading-tight">Percentages</div>
+            <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+              <span id="arena-difficulty-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-electric uppercase">Medium</span>
+              <span id="arena-combo-badge" class="text-[11px] font-black px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-300">Combo 0 • 1x</span>
+              <span id="arena-counter" class="text-xs text-slate-500 dark:text-slate-400 font-medium">Q1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timers -->
+        <div class="flex items-center gap-2.5">
+          <div id="arena-global-timer-box" class="hidden px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-300 font-mono text-sm font-extrabold">
+            ⏳ <span id="arena-global-timer">01:00</span>
+          </div>
+
+          <div id="arena-q-timer-box" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navysurface font-mono text-sm font-bold flex items-center gap-1.5">
+            <span id="arena-q-timer">0s</span>
+            <span class="text-[11px] font-sans font-medium text-slate-500 dark:text-slate-400">/ <span id="arena-target-time">25s</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sprint / Mock Progress Bar -->
+      <div id="arena-progress-wrap" class="hidden w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div id="arena-progress-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="p-5 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard space-y-6">
+        <div class="flex items-start justify-between gap-3">
+          <p id="question-text" class="text-base sm:text-lg md:text-xl font-semibold leading-relaxed"></p>
+          <button id="mark-review-btn" class="hidden shrink-0 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold">
+            🚩 Review
+          </button>
+        </div>
+
+        <!-- 4 Options Grid -->
+        <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+        <!-- Footer Controls -->
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800/80">
+          <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">
+            Keys: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">1-4</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">A-D</kbd> answer • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Enter</kbd> next • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">S</kbd> pad
+          </span>
+
+          <div class="flex items-center gap-2 ml-auto w-full sm:w-auto justify-end">
+            <button id="mock-prev-btn" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+              ← Prev
+            </button>
+            <button id="next-question-btn" class="hidden w-full sm:w-auto px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 dark:bg-electric dark:hover:bg-sky-300 text-white dark:text-obsidian font-bold text-sm transition-colors">
+              Next Question →
+            </button>
+            <button id="submit-mock-btn" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">
+              Finish Run ✓
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual-Solution Breakdown Drawer -->
+      <div id="solution-drawer" class="hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div id="solution-status-badge" class="font-bold text-base"></div>
+          <div id="solution-speed-verdict" class="text-xs font-bold px-3 py-1 rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              ⚡ 15-Second Cheat Code
+            </div>
+            <p id="solution-shortcut" class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-navysurface border border-slate-200 dark:border-slate-700/80 space-y-1.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              📘 Standard Textbook Method
+            </div>
+            <p id="solution-standard" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mock Question Palette -->
+      <div id="mock-palette-box" class="hidden p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard space-y-2">
+        <div class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Question Palette</div>
+        <div id="mock-palette-grid" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: POST-RUN REPORT ==================== -->
+    <section id="view-report" class="view-section hidden space-y-6">
+      <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-electric">Run Summary</span>
+            <h2 id="report-title" class="text-2xl font-extrabold mt-0.5">Session Complete</h2>
+          </div>
+          <div class="flex gap-2">
+            <button id="report-retry-btn" class="px-4 py-2 rounded-xl bg-sky-600 dark:bg-electric text-white dark:text-obsidian font-bold text-sm">
+              ↻ Play Again
+            </button>
+            <button data-nav="home" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm">
+              Arcade
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navysurface border border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Score / Points</div>
+            <div id="report-score" class="text-2xl font-extrabold mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navysurface border border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Accuracy</div>
+            <div id="report-accuracy" class="text-2xl font-extrabold mt-1 text-emerald-500">0%</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navysurface border border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Avg Time / Q</div>
+            <div id="report-avg-time" class="text-2xl font-extrabold mt-1 text-sky-500 dark:text-electric">0s</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navysurface border border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Peak Combo</div>
+            <div id="report-verdict" class="text-base font-extrabold mt-1.5">--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-lg font-bold">Question-by-Question Cheat &amp; Speed Log</h3>
+        <div id="report-review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: RANK & STATS ==================== -->
+    <section id="view-stats" class="view-section hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold">Player Rank &amp; Topic Telemetry</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Tracks your XP rank, cheat mastery, accuracy, and slow "Time-Trap" topics.</p>
+        </div>
+        <button id="reset-stats-btn" class="px-3.5 py-2 rounded-xl border border-rose-500/40 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-500/10">
+          Reset Saved Data
+        </button>
+      </div>
+
+      <div id="analytics-grid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Rough Work Scratchpad Modal -->
+  <div id="scratchpad-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="w-full md:max-w-xl bg-white dark:bg-navycard border-t md:border border-slate-300 dark:border-slate-700 rounded-t-2xl md:rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm">✏️ Rough Work Scratchpad</span>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">(Finger or Mouse)</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button data-pen-color="#38bdf8" class="pen-color-btn w-6 h-6 rounded-full bg-sky-400 border-2 border-white dark:border-slate-900" title="Cyan Pen"></button>
+          <button data-pen-color="#f59e0b" class="pen-color-btn w-6 h-6 rounded-full bg-amber-500 border-2 border-transparent" title="Amber Pen"></button>
+          <button data-pen-color="#10b981" class="pen-color-btn w-6 h-6 rounded-full bg-emerald-500 border-2 border-transparent" title="Green Pen"></button>
+          <button id="scratchpad-clear-btn" class="ml-2 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-rose-500">
+            Clear
+          </button>
+          <button id="scratchpad-close-btn" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="relative bg-slate-50 dark:bg-obsidian h-72 sm:h-80 touch-none">
+        <canvas id="scratchpad-canvas" class="w-full h-full block cursor-crosshair"></canvas>
       </div>
     </div>
   </div>
 
-  <!-- Mobile Thumb-Friendly Bottom Navigation Bar -->
-  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-color)] bg-[var(--bg-secondary)]/95 backdrop-blur grid grid-cols-5 h-16">
-    <button data-nav="home" class="nav-item flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
-      <span class="text-base">🏠</span>
-      <span>Home</span>
-    </button>
-    <button data-nav="sprint" class="nav-item flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
-      <span class="text-base">⚡</span>
-      <span>60s Sprint</span>
-    </button>
-    <button data-nav="practice" class="nav-item flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
-      <span class="text-base">🧠</span>
-      <span>Topics</span>
-    </button>
-    <button data-nav="mocks" class="nav-item flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
-      <span class="text-base">🎯</span>
-      <span>Mocks</span>
-    </button>
-    <button data-nav="stats" class="nav-item flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
-      <span class="text-base">📊</span>
-      <span>Stats</span>
-    </button>
+  <!-- Mobile Bottom Nav (6 Tabs Compact) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-obsidian/95 backdrop-blur-md">
+    <div class="grid grid-cols-6 h-16">
+      <button data-nav="home" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold">
+        <span class="text-base">🕹️</span>
+        <span>Arcade</span>
+      </button>
+      <button data-nav="cheats" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold">
+        <span class="text-base">📖</span>
+        <span>Cheats</span>
+      </button>
+      <button data-nav="sprint" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold">
+        <span class="text-base">⚡</span>
+        <span>Sprint</span>
+      </button>
+      <button data-nav="topics" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold">
+        <span class="text-base">🧠</span>
+        <span>Stages</span>
+      </button>
+      <button data-nav="mocks" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold">
+        <span class="text-base">🎯</span>
+        <span>Boss</span>
+      </button>
+      <button data-nav="stats" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold">
+        <span class="text-base">🏅</span>
+        <span>Rank</span>
+      </button>
+    </div>
   </nav>
 
   <script type="module" src="./js/app.js"></script>

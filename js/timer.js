@@ -1,69 +1,63 @@
-export class QuestionStopwatch {
-  constructor(onTick) {
-    this.onTick = onTick;
-    this.elapsedMs = 0;
-    this.running = false;
-    this.lastStart = 0;
-    this.intervalId = null;
+export class ArenaTimer {
+  constructor({ onQuestionTick, onGlobalTick, onGlobalEnd }) {
+    this.onQuestionTick = onQuestionTick;
+    this.onGlobalTick = onGlobalTick;
+    this.onGlobalEnd = onGlobalEnd;
+    this.qStartMs = 0;
+    this.qElapsedSec = 0;
+    this.qInterval = null;
+    this.globalRemainingSec = 0;
+    this.globalInterval = null;
   }
 
-  start() {
-    if (this.running) return;
-    this.running = true;
-    this.lastStart = performance.now();
-    this.intervalId = setInterval(() => {
-      const now = performance.now();
-      const total = this.elapsedMs + (now - this.lastStart);
-      if (this.onTick) this.onTick(Math.floor(total / 1000));
+  startQuestion() {
+    this.stopQuestion();
+    this.qStartMs = performance.now();
+    this.qElapsedSec = 0;
+    this.onQuestionTick?.(0);
+    this.qInterval = setInterval(() => {
+      this.qElapsedSec = Math.floor((performance.now() - this.qStartMs) / 1000);
+      this.onQuestionTick?.(this.qElapsedSec);
     }, 250);
   }
 
-  pause() {
-    if (!this.running) return;
-    this.elapsedMs += performance.now() - this.lastStart;
-    this.running = false;
-    clearInterval(this.intervalId);
+  stopQuestion() {
+    if (this.qInterval) {
+      clearInterval(this.qInterval);
+      this.qInterval = null;
+    }
+    if (this.qStartMs > 0) {
+      this.qElapsedSec = Math.max(1, Math.round((performance.now() - this.qStartMs) / 1000));
+    }
+    return this.qElapsedSec;
   }
 
-  reset() {
-    this.pause();
-    this.elapsedMs = 0;
-    if (this.onTick) this.onTick(0);
-  }
-
-  getSeconds() {
-    const total = this.running
-      ? this.elapsedMs + (performance.now() - this.lastStart)
-      : this.elapsedMs;
-    return Math.max(1, Math.round(total / 1000));
-  }
-}
-
-export class CountdownTimer {
-  constructor(totalSeconds, onTick, onExpire) {
-    this.remaining = totalSeconds;
-    this.onTick = onTick;
-    this.onExpire = onExpire;
-    this.intervalId = null;
-  }
-
-  start() {
-    this.stop();
-    if (this.onTick) this.onTick(this.remaining);
-    this.intervalId = setInterval(() => {
-      this.remaining -= 1;
-      if (this.onTick) this.onTick(Math.max(0, this.remaining));
-      if (this.remaining <= 0) {
-        this.stop();
-        if (this.onExpire) this.onExpire();
+  startGlobal(totalSeconds) {
+    this.stopGlobal();
+    this.globalRemainingSec = totalSeconds;
+    this.onGlobalTick?.(this.globalRemainingSec);
+    this.globalInterval = setInterval(() => {
+      this.globalRemainingSec -= 1;
+      if (this.globalRemainingSec <= 0) {
+        this.globalRemainingSec = 0;
+        this.onGlobalTick?.(0);
+        this.stopGlobal();
+        this.onGlobalEnd?.();
+      } else {
+        this.onGlobalTick?.(this.globalRemainingSec);
       }
     }, 1000);
   }
 
-  stop() {
-    if (this.intervalId) {
-      clearInterval(this.intervalId);
-      this.intervalId = null;
+  stopGlobal() {
+    if (this.globalInterval) {
+      clearInterval(this.globalInterval);
+      this.globalInterval = null;
     }
+  }
+
+  stopAll() {
+    this.stopQuestion();
+    this.stopGlobal();
   }
 }

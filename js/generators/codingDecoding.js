@@ -1,100 +1,62 @@
-import { pickRandom, buildUniqueOptions } from './utils.js';
-
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+const WORDS = ['CLOUD', 'LOGIC', 'SPARK', 'MATRIX', 'VECTOR', 'PYTHON', 'BINARY', 'CIPHER', 'PRISM', 'ORBIT'];
 function shiftWord(word, shift) {
-  return word
-    .split('')
-    .map((ch) => {
-      const code = ch.charCodeAt(0) - 65;
-      const next = (code + shift + 26) % 26;
-      return String.fromCharCode(65 + next);
-    })
-    .join('');
+  return word.split('').map((ch) => String.fromCharCode(65 + (((ch.charCodeAt(0) - 65 + shift) % 26) + 26) % 26)).join('');
 }
-
-function reversePairWord(word) {
-  return word
-    .split('')
-    .map((ch) => String.fromCharCode(90 - (ch.charCodeAt(0) - 65)))
-    .join('');
+function oppositeWord(word) {
+  return word.split('').map((ch) => String.fromCharCode(90 - (ch.charCodeAt(0) - 65))).join('');
 }
-
-export function generateCodingDecodingQuestion(difficulty = 'easy') {
-  const words = [
-    ['LOGIC', 'BRAIN'],
-    ['SMART', 'TRAIN'],
-    ['POWER', 'CLOUD'],
-    ['SKILL', 'FOCUS'],
-    ['SPEED', 'QUICK'],
-    ['GRAPH', 'CODER']
-  ];
-  const [sample, target] = pickRandom(words);
-
-  if (difficulty === 'easy') {
-    const shift = pickRandom([2, 3, -2, 4]);
-    const codedSample = shiftWord(sample, shift);
-    const ans = shiftWord(target, shift);
-    const { options, correctIndex } = buildUniqueOptions(
-      ans,
-      [shiftWord(target, shift + 1), shiftWord(target, shift - 1), shiftWord(target, -shift), reversePairWord(target)]
-    );
+export function generateCodingDecodingQuestion(difficulty = 'medium') {
+  const type = difficulty === 'easy' ? 1 : difficulty === 'medium' ? randInt(1, 2) : randInt(2, 3);
+  if (type === 1) {
+    const idx1 = randInt(0, WORDS.length - 1);
+    const idx2 = (idx1 + 1) % WORDS.length;
+    const w1 = WORDS[idx1], w2 = WORDS[idx2], shift = randInt(2, 5);
+    const ans = shiftWord(w2, shift);
+    const set = new Set([ans]);
+    while (set.size < 4) {
+      const cand = shiftWord(w2, shift + [-2, -1, 1, 2, 3][randInt(0, 4)]);
+      if (cand !== ans) set.add(cand);
+    }
+    const options = Array.from(set).sort(() => Math.random() - 0.5);
     return {
-      topicId: 'codingDecoding',
-      topicName: 'Coding-Decoding',
-      difficulty,
-      targetSeconds: 25,
-      question: `In a certain code language, "${sample}" is written as "${codedSample}". How will "${target}" be written in that code?`,
-      options,
-      correctIndex,
-      standardSteps: `Each letter is shifted by ${shift > 0 ? `+${shift}` : shift} positions in the alphabet. Applying ${shift > 0 ? `+${shift}` : shift} to each letter of "${target}" gives "${ans}".`,
-      shortcutTrick: `Check ONLY the first and last letters (${target[0]} → ${ans[0]} and ${target[target.length - 1]} → ${ans[ans.length - 1]}) to eliminate 3 options in 5 seconds!`
+      topicId: 'codingDecoding', topicName: 'Coding & Logic', difficulty, targetSeconds: 25,
+      question: `If '${w1}' → '${shiftWord(w1, shift)}', then '${w2}' → ?`, options, correctIndex: options.indexOf(ans),
+      shortcutTrick: `Edge-Letter Snipe: +${shift} shift on first & last letters locks in ${ans}.`,
+      standardSteps: `1. Shift each letter of ${w2} by +${shift}. 2. Result = ${ans}.`,
     };
   }
-
-  if (difficulty === 'medium') {
-    const codedSample = reversePairWord(sample);
-    const ans = reversePairWord(target);
-    const { options, correctIndex } = buildUniqueOptions(
-      ans,
-      [shiftWord(target, 3), target.split('').reverse().join(''), shiftWord(ans, 1), shiftWord(ans, -1)]
-    );
+  if (type === 2) {
+    const idx1 = randInt(0, WORDS.length - 1);
+    const idx2 = (idx1 + 2) % WORDS.length;
+    const w1 = WORDS[idx1], w2 = WORDS[idx2], ans = oppositeWord(w2);
+    const set = new Set([ans]);
+    while (set.size < 4) {
+      const cand = shiftWord(ans, randInt(1, 5));
+      if (cand !== ans) set.add(cand);
+    }
+    const options = Array.from(set).sort(() => Math.random() - 0.5);
     return {
-      topicId: 'codingDecoding',
-      topicName: 'Coding-Decoding',
-      difficulty,
-      targetSeconds: 30,
-      question: `If "${sample}" is coded as "${codedSample}", how is "${target}" coded in the same language?`,
-      options,
-      correctIndex,
-      standardSteps: `Opposite Alphabet Pairs are used (A↔Z, B↔Y, C↔X..., sum of positions = 27). Opposite of "${target}" is "${ans}".`,
-      shortcutTrick: `Opposite Pair Rule: Position(Letter) + Position(Code) = 27. Match the first letter (${target[0]} ↔ ${ans[0]}) and scan options immediately.`
+      topicId: 'codingDecoding', topicName: 'Coding & Logic', difficulty, targetSeconds: 30,
+      question: `If '${w1}' → '${oppositeWord(w1)}', then '${w2}' → ?`, options, correctIndex: options.indexOf(ans),
+      shortcutTrick: `Mirror Pair (27 - rank): ${w2[0]} mirrors to ${ans[0]} → ${ans}.`,
+      standardSteps: `1. Replace each letter with its opposite in A–Z. 2. Result = ${ans}.`,
     };
   }
-
-  // hard: Alternating +1, -1, +2, -2, +3
-  const applyAlt = (w) =>
-    w
-      .split('')
-      .map((ch, idx) => {
-        const delta = idx % 2 === 0 ? Math.floor(idx / 2) + 1 : -(Math.floor(idx / 2) + 1);
-        const code = (ch.charCodeAt(0) - 65 + delta + 26) % 26;
-        return String.fromCharCode(65 + code);
-      })
-      .join('');
-  const codedSample = applyAlt(sample);
-  const ans = applyAlt(target);
-  const { options, correctIndex } = buildUniqueOptions(
-    ans,
-    [shiftWord(target, 1), shiftWord(target, 2), applyAlt(target.split('').reverse().join('')), shiftWord(ans, 1)]
-  );
+  const triplets = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]];
+  const [a, b, hyp] = triplets[randInt(0, triplets.length - 1)];
+  const extraNorth = randInt(3, 9);
+  const set = new Set([hyp]);
+  while (set.size < 4) {
+    const cand = hyp + [-3, -2, 2, 3, 4][randInt(0, 4)];
+    if (cand > 0 && cand !== hyp) set.add(cand);
+  }
+  const arr = Array.from(set).sort(() => Math.random() - 0.5);
   return {
-    topicId: 'codingDecoding',
-    topicName: 'Coding-Decoding',
-    difficulty,
-    targetSeconds: 40,
-    question: `In a secret code, "${sample}" is written as "${codedSample}". How is "${target}" written in that code?`,
-    options,
-    correctIndex,
-    standardSteps: `Alternating progressive shifts (+1, -1, +2, -2, +3) are applied to consecutive letters. Applying this to "${target}" yields "${ans}".`,
-    shortcutTrick: `Spot alternating signs (+1, -1, +2, -2, +3) on the first 2 letters, then verify the 3rd (+2) and 5th (+3) letters in options.`
+    topicId: 'codingDecoding', topicName: 'Coding & Logic', difficulty, targetSeconds: 30,
+    question: `Walks ${extraNorth + a} km North, ${b} km East, then ${extraNorth} km South. Distance from start?`,
+    options: arr.map((v) => `${v} km`), correctIndex: arr.indexOf(hyp),
+    shortcutTrick: `Cancel ${extraNorth}N & ${extraNorth}S → ${a} km N and ${b} km E. Triplet (${a},${b},${hyp}) = ${hyp} km!`,
+    standardSteps: `1. Net N = ${a} km, Net E = ${b} km. 2. Hypotenuse = ${hyp} km.`,
   };
 }

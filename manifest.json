@@ -1,13 +1,13 @@
 {
-  "name": "QuantPulse \u2014 Aptitude & Logical Reasoning Trainer",
-  "short_name": "QuantPulse",
-  "description": "Zero-build procedural aptitude, mental math speed sprints, 15-second shortcuts, and company placement mock tests.",
+  "name": "AptiForge Arcade — Cheat Codes & Speed Trainer",
+  "short_name": "AptiForge",
+  "description": "Playful aptitude & logical reasoning trainer with cheat code lessons, combo multipliers & company boss runs.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#060913",
-  "theme_color": "#060913",
+  "orientation": "portrait-primary",
+  "background_color": "#05070e",
+  "theme_color": "#05070e",
   "icons": [
     {
       "src": "./assets/icon-192.png",
