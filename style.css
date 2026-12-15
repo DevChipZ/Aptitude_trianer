@@ -42,14 +42,8 @@ html.dark .mobile-nav-btn.active {
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ==================== HERO INTERACTIVE ILLUSTRATION ANIMATIONS ==================== */
@@ -63,57 +57,94 @@ html.dark .mobile-nav-btn.active {
   box-shadow: 0 24px 48px -12px rgba(56, 189, 248, 0.28);
 }
 
-.art-orbit-slow {
-  animation: spinOrbit 26s linear infinite;
-}
+.art-orbit-slow { animation: spinOrbit 26s linear infinite; }
+.art-orbit-reverse { animation: spinOrbitReverse 20s linear infinite; }
+.hero-art-card:hover .art-orbit-slow { animation-duration: 7s; }
+.hero-art-card:hover .art-orbit-reverse { animation-duration: 5s; }
 
-.art-orbit-reverse {
-  animation: spinOrbitReverse 20s linear infinite;
-}
-
-.hero-art-card:hover .art-orbit-slow {
-  animation-duration: 7s;
-}
-
-.hero-art-card:hover .art-orbit-reverse {
-  animation-duration: 5s;
-}
-
-.art-bar-fill {
-  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), fill 0.3s ease;
-}
-
-.hero-art-card:hover .art-bar-fill {
-  width: 210px;
-  fill: #38bdf8;
-}
+.art-bar-fill { transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), fill 0.3s ease; }
+.hero-art-card:hover .art-bar-fill { width: 210px; fill: #38bdf8; }
 
 .art-float-1, .art-float-2, .art-float-3, .art-float-4 {
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-
-.hero-art-card:hover .art-float-1 {
-  transform: translate(-6px, -6px) scale(1.06);
-}
-
-.hero-art-card:hover .art-float-2 {
-  transform: translate(6px, -6px) scale(1.06);
-}
-
-.hero-art-card:hover .art-float-3 {
-  transform: translate(-6px, 6px) scale(1.06);
-}
-
-.hero-art-card:hover .art-float-4 {
-  transform: translate(6px, 6px) scale(1.06);
-}
+.hero-art-card:hover .art-float-1 { transform: translate(-6px, -6px) scale(1.06); }
+.hero-art-card:hover .art-float-2 { transform: translate(6px, -6px) scale(1.06); }
+.hero-art-card:hover .art-float-3 { transform: translate(-6px, 6px) scale(1.06); }
+.hero-art-card:hover .art-float-4 { transform: translate(6px, 6px) scale(1.06); }
 
 @keyframes spinOrbit {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
-
 @keyframes spinOrbitReverse {
   from { transform: rotate(360deg); }
   to { transform: rotate(0deg); }
+}
+
+/* ==================== PIP MASCOT ANIMATIONS ==================== */
+.pip-creature {
+  transform-origin: bottom center;
+  transition: transform 0.2s ease;
+}
+
+.pip-creature:hover {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.pip-idle {
+  animation: pipBob 2.6s ease-in-out infinite;
+}
+
+.pip-hyped {
+  animation: pipJump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+}
+
+.pip-oops {
+  animation: pipWobble 0.45s ease-in-out 2;
+}
+
+.pip-thinking {
+  animation: pipTilt 1.8s ease-in-out infinite;
+}
+
+.pip-eyes {
+  transform-origin: 60px 53px;
+  animation: pipBlink 4.5s infinite;
+}
+
+.pip-antenna-glow {
+  animation: pipPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pipBob {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-5px) scaleY(1.02); }
+}
+
+@keyframes pipJump {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  40% { transform: translateY(-16px) scale(0.95, 1.07); }
+  75% { transform: translateY(2px) scale(1.06, 0.94); }
+}
+
+@keyframes pipWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+@keyframes pipTilt {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes pipBlink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+@keyframes pipPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }

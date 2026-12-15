@@ -1,7 +1,7 @@
 {
   "name": "AptiForge Arcade — Placement & Passed-Out Speed Trainer",
   "short_name": "AptiForge",
-  "description": "Playful aptitude & logical reasoning trainer for final-year & yearly passed-out candidates.",
+  "description": "Playful aptitude & logical reasoning trainer with Pip pocket coach & cheat code lessons.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -3,9 +3,11 @@ import { CHEAT_LESSONS } from './cheats.js';
 import { ProgressStore, getRankFromXp, getComboMultiplier } from './store.js';
 import { ArenaTimer } from './timer.js';
 import { Scratchpad } from './scratchpad.js';
+import { PipCoach } from './coach.js';
 
 const store = new ProgressStore();
 const scratchpad = new Scratchpad(document.getElementById('scratchpad-canvas'));
+const coach = new PipCoach();
 
 let activeCheatFilter = 'all';
 
@@ -99,6 +101,7 @@ function showView(viewName) {
   });
 
   updateTopHud();
+  coach.onViewChange(viewName);
 
   if (viewName === 'home') renderHomeStats();
   if (viewName === 'cheats') renderCheatDojo();
@@ -363,6 +366,7 @@ function startPractice(topicId = 'percentages') {
     sprintCorrectCount: 0,
   };
   setupArenaChrome();
+  coach.onArenaStart('practice');
   renderCurrentQuestion();
 }
 
@@ -384,6 +388,7 @@ function startSprint() {
     sprintCorrectCount: 0,
   };
   setupArenaChrome();
+  coach.onArenaStart('sprint');
   timer.startGlobal(60);
   renderCurrentQuestion();
 }
@@ -408,6 +413,7 @@ function startMock(mockId) {
     sprintCorrectCount: 0,
   };
   setupArenaChrome(preset.company);
+  coach.onArenaStart('mock');
   timer.startGlobal(preset.durationSeconds);
   renderCurrentQuestion();
 }
@@ -526,6 +532,12 @@ function handleOptionSelect(optIdx) {
 
   updateTopHud();
   updateComboBadge();
+  coach.onAnswer({
+    isCorrect,
+    isFast: elapsed <= q.targetSeconds,
+    mode: session.mode,
+    combo: session.combo,
+  });
 
   const buttons = document.querySelectorAll('[data-option-index]');
   buttons.forEach((btn, i) => {
@@ -700,6 +712,8 @@ function finishSession() {
   document.getElementById('report-avg-time').textContent = `${avgTime}s`;
   document.getElementById('report-verdict').textContent = `🔥 ${session.peakCombo}x Peak Combo`;
 
+  coach.say(`Run finished! ${accuracy}% accuracy at ${avgTime}s per question. Check any red items below!`, accuracy >= 70 ? 'hyped' : 'thinking', '🏁 PIP • DEBRIEF');
+
   const reviewList = document.getElementById('report-review-list');
   reviewList.innerHTML = session.questions.map((q, i) => {
     const ans = session.userAnswers[i];
@@ -732,7 +746,6 @@ function finishSession() {
   showView('report');
 }
 
-// ==================== EVENTS ====================
 document.querySelectorAll('[data-nav]').forEach((btn) => {
   btn.addEventListener('click', () => showView(btn.dataset.nav));
 });

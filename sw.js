@@ -1,8 +1,8 @@
-const CACHE_NAME = 'aptiforge-arcade-v3';
+const CACHE_NAME = 'aptiforge-arcade-v4';
 const ASSETS = [
   './', './index.html', './style.css', './manifest.json',
   './assets/icon-192.png', './assets/icon-512.png',
-  './js/app.js', './js/cheats.js', './js/store.js', './js/timer.js', './js/scratchpad.js',
+  './js/app.js', './js/coach.js', './js/cheats.js', './js/store.js', './js/timer.js', './js/scratchpad.js',
   './js/generators/index.js', './js/generators/percentages.js', './js/generators/profitLoss.js',
   './js/generators/timeWork.js', './js/generators/ratioAges.js', './js/generators/numberSeries.js',
   './js/generators/codingDecoding.js'
