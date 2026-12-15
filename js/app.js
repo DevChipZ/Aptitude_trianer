@@ -14,7 +14,7 @@ let activeLoungeTab = 'quant';
 
 const LOUNGE_DATA = {
   quant: {
-    badge: '⚡ QUANT SNIPERS',
+    badge: '⚡ QUANT CHEATS',
     title: 'Skip 3-Minute Equations With Ratio & Fraction Webs',
     desc: 'Convert decimal percentages to fractions, apply CP:MP discount ratios in one step, and solve Time & Work using whole-number LCM tanks.',
     bullets: [
@@ -26,7 +26,7 @@ const LOUNGE_DATA = {
     ctaLabel: 'Drill Quant Cheats →',
   },
   logic: {
-    badge: '🧩 PATTERN RADAR',
+    badge: '🧩 LOGIC CHEATS',
     title: 'Spot Sequence Jumps & Code Traps Before Option Guessing',
     desc: 'Check difference ladders and square offsets fast, snipe first/last letters in coded words, and cancel opposite directions before Pythagoras.',
     bullets: [
@@ -38,7 +38,7 @@ const LOUNGE_DATA = {
     ctaLabel: 'Drill Logic Cheats →',
   },
   boss: {
-    badge: '🎯 CUTOFF BOSSES',
+    badge: '🎯 BOSS RUNS',
     title: 'Simulate TCS NQT, Infosys & Accenture Clock Pressure',
     desc: 'Build reflex speed in 60s Combo Sprints, then clear timed Company Boss Runs with optional -0.25 negative marking and speed diagnostics.',
     bullets: [
@@ -118,11 +118,11 @@ function applyTheme(theme) {
   if (theme === 'dark') {
     html.classList.add('dark');
     icon.textContent = '☀️';
-    metaTheme?.setAttribute('content', '#05070e');
+    metaTheme?.setAttribute('content', '#0b1410');
   } else {
     html.classList.remove('dark');
     icon.textContent = '🌙';
-    metaTheme?.setAttribute('content', '#f8fafc');
+    metaTheme?.setAttribute('content', '#fffbeb');
   }
   store.setTheme(theme);
 }
@@ -158,8 +158,8 @@ function renderLoungePanel() {
   document.querySelectorAll('[data-lounge-tab]').forEach((btn) => {
     const isActive = btn.dataset.loungeTab === activeLoungeTab;
     btn.className = isActive
-      ? 'lounge-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all bg-sky-600 dark:bg-electric text-white dark:text-obsidian'
-      : 'lounge-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300 hover:text-sky-500';
+      ? 'lounge-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all bg-emerald-600 text-white'
+      : 'lounge-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all text-stone-600 dark:text-stone-300 hover:text-emerald-500';
   });
 
   const item = LOUNGE_DATA[activeLoungeTab] || LOUNGE_DATA.quant;
@@ -168,13 +168,13 @@ function renderLoungePanel() {
 
   panel.innerHTML = `
     <div class="lg:col-span-7 space-y-3">
-      <span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-electric">
+      <span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
         ${item.badge}
       </span>
       <h3 class="text-xl sm:text-2xl font-extrabold">${item.title}</h3>
-      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${item.desc}</p>
+      <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${item.desc}</p>
       <div class="pt-1">
-        <button id="lounge-cta-btn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 dark:bg-electric dark:hover:bg-sky-300 text-white dark:text-obsidian font-extrabold text-xs transition-colors">
+        <button id="lounge-cta-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition-colors">
           ${item.ctaLabel}
         </button>
       </div>
@@ -182,8 +182,8 @@ function renderLoungePanel() {
 
     <div class="lg:col-span-5 space-y-2.5">
       ${item.bullets.map((b, idx) => `
-        <div class="p-3.5 rounded-xl bg-white dark:bg-navycard border border-slate-200 dark:border-slate-800 flex items-center gap-3 text-xs font-semibold">
-          <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-500 font-black flex items-center justify-center shrink-0">0${idx + 1}</span>
+        <div class="p-3.5 rounded-xl bg-white dark:bg-forestcard border border-stone-200 dark:border-emerald-900/50 flex items-center gap-3 text-xs font-semibold">
+          <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 font-black flex items-center justify-center shrink-0">0${idx + 1}</span>
           <span>${b}</span>
         </div>
       `).join('')}
@@ -216,8 +216,8 @@ function renderCheatDojo() {
   pillsWrap.innerHTML = filters.map((f) => {
     const active = activeCheatFilter === f.id;
     const cls = active
-      ? 'bg-sky-600 dark:bg-electric text-white dark:text-obsidian font-bold'
-      : 'bg-white dark:bg-navycard border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-sky-500';
+      ? 'bg-emerald-600 text-white font-bold'
+      : 'bg-white dark:bg-forestcard border border-stone-300 dark:border-emerald-900/60 text-stone-700 dark:text-stone-300 hover:border-emerald-500';
     return `<button data-cheat-filter="${f.id}" class="px-3 py-1.5 rounded-xl text-xs transition-colors ${cls}">${f.label}</button>`;
   }).join('');
 
@@ -234,30 +234,30 @@ function renderCheatDojo() {
 
   const grid = document.getElementById('cheats-grid');
   grid.innerHTML = list.map((c) => `
-    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard flex flex-col justify-between gap-4 hover:border-sky-500/60 transition-colors">
+    <div class="p-5 rounded-2xl border border-stone-200 dark:border-emerald-900/50 bg-white dark:bg-forestcard flex flex-col justify-between gap-4 hover:border-emerald-500/60 transition-colors">
       <div class="space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-black tracking-wide text-sky-600 dark:text-electric">${c.codeName}</span>
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-navysurface text-slate-600 dark:text-slate-300">${c.topicName}</span>
+          <span class="text-xs font-black tracking-wide text-emerald-700 dark:text-emerald-400">${c.codeName}</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300">${c.topicName}</span>
         </div>
 
-        <p class="text-sm font-bold text-slate-900 dark:text-white">${c.rule}</p>
+        <p class="text-sm font-bold text-stone-900 dark:text-white">${c.rule}</p>
 
         <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs">
-          <span class="font-extrabold text-amber-700 dark:text-amber-300">🔍 Trigger Clue:</span>
-          <span class="text-slate-700 dark:text-slate-200 ml-1">${c.spotClue}</span>
+          <span class="font-extrabold text-amber-800 dark:text-amber-300">🔍 Trigger Clue:</span>
+          <span class="text-stone-700 dark:text-stone-200 ml-1">${c.spotClue}</span>
         </div>
 
-        <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/25 font-mono text-xs font-bold text-sky-800 dark:text-sky-200">
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 font-mono text-xs font-bold text-emerald-900 dark:text-emerald-200">
           ${c.formula}
         </div>
 
-        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-900 dark:text-emerald-200">
+        <div class="p-3 rounded-xl bg-orange-500/10 border border-orange-500/25 text-xs text-orange-950 dark:text-orange-200">
           <span class="font-extrabold">⚡ Example:</span> ${c.example}
         </div>
       </div>
 
-      <button data-drill-cheat="${c.topicId}" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 dark:bg-electric dark:hover:bg-sky-300 text-white dark:text-obsidian font-extrabold text-xs transition-colors">
+      <button data-drill-cheat="${c.topicId}" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition-colors">
         🎮 Practice ${c.topicName} Cheat Now →
       </button>
     </div>
@@ -277,29 +277,29 @@ function renderTopicsGrid() {
     const acc = solved > 0 ? Math.round((stat.correct / solved) * 100) : null;
 
     return `
-      <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard flex flex-col justify-between gap-4 hover:border-sky-500/60 transition-colors">
+      <div class="p-5 rounded-2xl border border-stone-200 dark:border-emerald-900/50 bg-white dark:bg-forestcard flex flex-col justify-between gap-4 hover:border-emerald-500/60 transition-colors">
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${t.category}</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-electric uppercase">${diff}</span>
+            <span class="text-xs font-semibold text-stone-500 dark:text-stone-400">${t.category}</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 uppercase">${diff}</span>
           </div>
           <div class="flex items-center gap-2.5">
             <span class="text-2xl">${t.icon}</span>
             <h3 class="text-lg font-bold">${t.name}</h3>
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${t.description}</p>
+          <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">${t.description}</p>
         </div>
 
         <div class="space-y-2.5">
-          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400 pt-2 border-t border-stone-100 dark:border-stone-800">
             <span>Target: <strong>${t.targetSeconds}s</strong></span>
             <span>${solved > 0 ? `${solved} solved (${acc}%)` : 'Unplayed stage'}</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button data-view-cheat="${t.id}" class="py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-sky-500">
+            <button data-view-cheat="${t.id}" class="py-2 rounded-xl border border-stone-300 dark:border-stone-700 text-xs font-bold hover:border-emerald-500">
               📖 Cheat Sheet
             </button>
-            <button data-start-topic="${t.id}" class="py-2 rounded-xl bg-sky-600 hover:bg-sky-500 dark:bg-electric dark:hover:bg-sky-300 text-white dark:text-obsidian font-extrabold text-xs">
+            <button data-start-topic="${t.id}" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">
               Play Stage →
             </button>
           </div>
@@ -322,20 +322,20 @@ function renderTopicsGrid() {
 function renderMocksGrid() {
   const grid = document.getElementById('mocks-grid');
   grid.innerHTML = COMPANY_MOCKS.map((m) => `
-    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard flex flex-col justify-between gap-4">
+    <div class="p-5 rounded-2xl border border-stone-200 dark:border-emerald-900/50 bg-white dark:bg-forestcard flex flex-col justify-between gap-4">
       <div class="space-y-2">
-        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300">
           ${m.badge}
         </span>
         <h3 class="text-lg font-bold">${m.company}</h3>
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${m.description}</p>
+        <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">${m.description}</p>
       </div>
       <div class="space-y-3">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex items-center justify-between text-xs font-semibold text-stone-500 dark:text-stone-400 pt-2 border-t border-stone-100 dark:border-stone-800">
           <span>📝 ${m.questionCount} Boss Qs</span>
           <span>⏱️ ${Math.floor(m.durationSeconds / 60)} Mins</span>
         </div>
-        <button data-start-mock="${m.id}" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors">
+        <button data-start-mock="${m.id}" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-sm transition-colors">
           Start Boss Run
         </button>
       </div>
@@ -352,22 +352,22 @@ function renderAnalytics() {
   const grid = document.getElementById('analytics-grid');
 
   const rankCard = `
-    <div class="md:col-span-2 p-5 rounded-2xl border border-sky-500/40 bg-white dark:bg-navycard flex flex-wrap items-center justify-between gap-4">
+    <div class="md:col-span-2 p-5 rounded-2xl border border-emerald-500/40 bg-white dark:bg-forestcard flex flex-wrap items-center justify-between gap-4">
       <div>
-        <div class="text-xs font-bold uppercase text-sky-600 dark:text-electric">Current Arcade Rank</div>
+        <div class="text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">Current Learner Rank</div>
         <div class="text-xl font-extrabold mt-0.5">${rank.title}</div>
-        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">
           ${rank.nextAt ? `${rank.nextAt - store.state.xp} XP away from next rank` : 'Max Rank Unlocked!'}
         </div>
       </div>
       <div class="flex gap-4 text-right">
         <div>
-          <div class="text-xs text-slate-500 dark:text-slate-400">Total XP</div>
-          <div class="text-xl font-extrabold text-sky-500 dark:text-electric">${store.state.xp}</div>
+          <div class="text-xs text-stone-500 dark:text-stone-400">Total XP</div>
+          <div class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">${store.state.xp}</div>
         </div>
         <div>
-          <div class="text-xs text-slate-500 dark:text-slate-400">Best Combo</div>
-          <div class="text-xl font-extrabold text-amber-500">${store.state.bestCombo}x</div>
+          <div class="text-xs text-stone-500 dark:text-stone-400">Best Combo</div>
+          <div class="text-xl font-extrabold text-amber-600 dark:text-amber-400">${store.state.bestCombo}x</div>
         </div>
       </div>
     </div>
@@ -377,12 +377,12 @@ function renderAnalytics() {
     const stat = store.state.topics[t.id];
     if (!stat || stat.solved === 0) {
       return `
-        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard flex items-center justify-between">
+        <div class="p-5 rounded-2xl border border-stone-200 dark:border-emerald-900/50 bg-white dark:bg-forestcard flex items-center justify-between">
           <div>
             <div class="font-bold flex items-center gap-2"><span>${t.icon}</span><span>${t.name}</span></div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">No attempts recorded yet</div>
+            <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">No attempts recorded yet</div>
           </div>
-          <button data-quick-drill="${t.id}" class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-electric text-xs font-bold">
+          <button data-quick-drill="${t.id}" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
             Play
           </button>
         </div>
@@ -392,33 +392,33 @@ function renderAnalytics() {
     const acc = Math.round((stat.correct / stat.solved) * 100);
     const avgSec = Number((stat.totalTimeSec / stat.solved).toFixed(1));
     let badgeText = '⚡ Fast & Accurate';
-    let badgeClass = 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+    let badgeClass = 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
 
     if (acc < 60) {
       badgeText = '📖 Review Cheat Code';
       badgeClass = 'bg-rose-500/15 text-rose-600 dark:text-rose-400';
     } else if (avgSec > t.targetSeconds) {
       badgeText = '🐢 Time-Trap (Speed Up)';
-      badgeClass = 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
+      badgeClass = 'bg-amber-500/15 text-amber-700 dark:text-amber-300';
     }
 
     return `
-      <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard space-y-3">
+      <div class="p-5 rounded-2xl border border-stone-200 dark:border-emerald-900/50 bg-white dark:bg-forestcard space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="font-bold text-base flex items-center gap-2"><span>${t.icon}</span><span>${t.name}</span></div>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full ${badgeClass}">${badgeText}</span>
         </div>
         <div class="grid grid-cols-3 gap-2 text-center pt-1">
-          <div class="p-2 rounded-xl bg-slate-50 dark:bg-navysurface">
-            <div class="text-[11px] text-slate-500 dark:text-slate-400">Solved</div>
+          <div class="p-2 rounded-xl bg-amber-50/60 dark:bg-forestpanel">
+            <div class="text-[11px] text-stone-500 dark:text-stone-400">Solved</div>
             <div class="font-extrabold text-sm">${stat.solved}</div>
           </div>
-          <div class="p-2 rounded-xl bg-slate-50 dark:bg-navysurface">
-            <div class="text-[11px] text-slate-500 dark:text-slate-400">Accuracy</div>
+          <div class="p-2 rounded-xl bg-amber-50/60 dark:bg-forestpanel">
+            <div class="text-[11px] text-stone-500 dark:text-stone-400">Accuracy</div>
             <div class="font-extrabold text-sm">${acc}%</div>
           </div>
-          <div class="p-2 rounded-xl bg-slate-50 dark:bg-navysurface">
-            <div class="text-[11px] text-slate-500 dark:text-slate-400">Avg / Target</div>
+          <div class="p-2 rounded-xl bg-amber-50/60 dark:bg-forestpanel">
+            <div class="text-[11px] text-stone-500 dark:text-stone-400">Avg / Target</div>
             <div class="font-extrabold text-sm">${avgSec}s / ${t.targetSeconds}s</div>
           </div>
         </div>
@@ -551,13 +551,13 @@ function renderCurrentQuestion() {
   const letters = ['A', 'B', 'C', 'D'];
   const grid = document.getElementById('options-grid');
   grid.innerHTML = q.options.map((opt, i) => {
-    let styleClass = 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navysurface hover:border-sky-500 dark:hover:border-electric';
+    let styleClass = 'border-stone-200 dark:border-stone-700 bg-amber-50/40 dark:bg-forestpanel hover:border-emerald-500';
     if (session.mode === 'mock' && chosen === i) {
-      styleClass = 'border-sky-500 bg-sky-500/15 dark:border-electric dark:bg-electric/15 ring-1 ring-sky-500';
+      styleClass = 'border-emerald-500 bg-emerald-500/15 ring-1 ring-emerald-500';
     }
     return `
       <button data-option-index="${i}" class="option-card w-full text-left p-4 rounded-xl border ${styleClass} flex items-center gap-3.5 min-h-[54px]">
-        <span class="w-8 h-8 rounded-lg bg-white dark:bg-navycard border border-slate-300 dark:border-slate-700 flex items-center justify-center font-bold text-xs shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-white dark:bg-forestcard border border-stone-300 dark:border-stone-700 flex items-center justify-center font-bold text-xs shrink-0">
           ${letters[i]}
         </span>
         <span class="font-semibold text-sm sm:text-base">${opt}</span>
@@ -627,7 +627,7 @@ function handleOptionSelect(optIdx) {
   const buttons = document.querySelectorAll('[data-option-index]');
   buttons.forEach((btn, i) => {
     btn.disabled = true;
-    btn.classList.remove('hover:border-sky-500', 'dark:hover:border-electric');
+    btn.classList.remove('hover:border-emerald-500');
     if (i === q.correctIndex) {
       btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-800', 'dark:text-emerald-200');
     } else if (i === optIdx && !isCorrect) {
@@ -663,13 +663,13 @@ function handleOptionSelect(optIdx) {
 
   if (isCorrect && elapsed <= q.targetSeconds) {
     speedVerdict.textContent = `⚡ Beat ${q.targetSeconds}s target!`;
-    speedVerdict.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+    speedVerdict.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
   } else if (isCorrect) {
     speedVerdict.textContent = `🐢 ${elapsed - q.targetSeconds}s over target — try cheat`;
-    speedVerdict.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400';
+    speedVerdict.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300';
   } else {
     speedVerdict.textContent = `Target: ${q.targetSeconds}s`;
-    speedVerdict.className = 'text-xs font-bold px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+    speedVerdict.className = 'text-xs font-bold px-3 py-1 rounded-full bg-stone-200 dark:bg-stone-800 text-stone-600 dark:text-stone-300';
   }
 
   document.getElementById('solution-shortcut').textContent = q.shortcutTrick;
@@ -712,11 +712,11 @@ function renderMockPalette() {
     const isAnswered = session.userAnswers[i] !== null;
     const isMarked = session.markedReview[i];
 
-    let cls = 'border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-navysurface';
-    if (isMarked) cls = 'border-amber-500 bg-amber-500/20 text-amber-600 dark:text-amber-300';
-    else if (isAnswered) cls = 'border-emerald-500 bg-emerald-500/20 text-emerald-600 dark:text-emerald-300';
+    let cls = 'border-stone-300 dark:border-stone-700 bg-stone-100 dark:bg-forestpanel';
+    if (isMarked) cls = 'border-amber-500 bg-amber-500/20 text-amber-700 dark:text-amber-300';
+    else if (isAnswered) cls = 'border-emerald-500 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300';
 
-    if (isCurr) cls += ' ring-2 ring-sky-500';
+    if (isCurr) cls += ' ring-2 ring-emerald-500';
 
     return `
       <button data-jump-q="${i}" class="w-9 h-9 rounded-lg border text-xs font-bold ${cls}">
@@ -807,12 +807,12 @@ function finishSession() {
     const userText = ans !== null ? q.options[ans] : 'Skipped';
 
     return `
-      <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navycard space-y-3">
+      <div class="p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-emerald-900/50 bg-white dark:bg-forestcard space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-bold px-2.5 py-0.5 rounded ${isCorrect ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'}">
             Q${i + 1} • ${isCorrect ? 'Correct' : ans === null ? 'Unattempted' : 'Incorrect'}
           </span>
-          <span class="text-xs text-slate-500 dark:text-slate-400">
+          <span class="text-xs text-stone-500 dark:text-stone-400">
             Time: <strong>${session.questionTimes[i] || 0}s</strong> (Target: ${q.targetSeconds}s)
           </span>
         </div>
@@ -821,8 +821,8 @@ function finishSession() {
           <span>Your Answer: <strong>${userText}</strong></span>
           <span class="text-emerald-600 dark:text-emerald-400">Correct Answer: <strong>${q.options[q.correctIndex]}</strong></span>
         </div>
-        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-slate-800 dark:text-slate-200 whitespace-pre-line">
-          <strong class="text-emerald-600 dark:text-emerald-400">⚡ Cheat Code:</strong> ${q.shortcutTrick}
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-stone-800 dark:text-stone-200 whitespace-pre-line">
+          <strong class="text-emerald-700 dark:text-emerald-400">⚡ Cheat Code:</strong> ${q.shortcutTrick}
         </div>
       </div>
     `;

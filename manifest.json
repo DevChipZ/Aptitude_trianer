@@ -1,13 +1,13 @@
 {
-  "name": "AptiForge Studio — Placement & Passed-Out Speed Trainer",
+  "name": "AptiForge Academy — Placement & Passed-Out Speed Trainer",
   "short_name": "AptiForge",
-  "description": "Aptitude & logical reasoning speed trainer with cheat code lessons & Webby the Spider coach.",
+  "description": "Interactive learning platform with cheat code lessons, combo sprints & hanging Webby spider coach.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#05070e",
-  "theme_color": "#05070e",
+  "background_color": "#0b1410",
+  "theme_color": "#0b1410",
   "icons": [
     { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }

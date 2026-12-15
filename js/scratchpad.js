@@ -1,5 +1,5 @@
 export class Scratchpad {
-  constructor(canvasEl) { this.canvas = canvasEl; this.ctx = canvasEl.getContext('2d'); this.drawing = false; this.penColor = '#38bdf8'; this.bindEvents(); }
+  constructor(canvasEl) { this.canvas = canvasEl; this.ctx = canvasEl.getContext('2d'); this.drawing = false; this.penColor = '#10b981'; this.bindEvents(); }
   resize() {
     const rect = this.canvas.parentElement.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1;
     this.canvas.width = rect.width * dpr; this.canvas.height = rect.height * dpr;

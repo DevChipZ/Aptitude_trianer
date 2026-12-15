@@ -1,17 +1,20 @@
-# QuantPulse — Aptitude & Logical Reasoning Trainer
+# ⚡ AptiForge — Procedural Aptitude & Logical Reasoning Trainer
 
-A **100% zero-build, GitHub-native** web and mobile Progressive Web App (PWA) for students preparing for campus placements (TCS NQT, Infosys, Accenture) and competitive exams (SSC, Banking).
+A **100% zero-build**, mobile-first Progressive Web App (PWA) and desktop website for placement and competitive exam preparation (TCS NQT, Infosys, Accenture, SSC, Banking).
 
-## Key Features
-- **Infinite Procedural Question Generators:** Algorithmic templates for Percentages, Profit & Loss, Time & Work, Ratio/Ages/Mixtures, Number Series, Coding-Decoding, and Blood Relations & Directions—never repeats the same static numbers.
-- **15-Second Shortcut Tricks + Standard Formula:** Every solution compares the fast mental shortcut against the textbook formula.
-- **Per-Question Speed Telemetry:** Tracks exact seconds per question against exam targets and flags *Accurate but Slow* time-traps.
-- **60-Second Speed Sprint Mode:** Rapid-fire mental math & pattern blitz with 2x–4x combo multipliers.
-- **Company Mock Simulators:** Timed tests for TCS NQT, Infosys, Accenture, and SSC/Banking (-0.25 negative marking) with question palettes and review flags.
-- **Dual-Platform UI & Rough-Work Scratchpad:** Thumb-friendly bottom bar and finger-drawing canvas on mobile; top bar, 2×2 grid, and keyboard shortcuts (`1-4`, `S`, `Enter`) on desktop.
+## Features
+- **Infinite Procedural Question Engine**: Generates fresh numbers and patterns on every attempt across Percentages, Profit & Loss, Time & Work, Ratios & Ages, Number Series, and Coding-Decoding.
+- **Dual-Solution Breakdown**: Shows both the **15-Second Exam Shortcut** and the **Standard Step-by-Step Method** after every question.
+- **Per-Question Speed Telemetry**: Measures exact seconds spent vs. target benchmark and flags "Time-Trap" topics.
+- **60-Second Speed Sprint & Company Mocks**: Rapid mental-math sprints plus full timed company mock tests with optional `-0.25` negative marking.
+- **Built-In Rough Work Scratchpad**: Touch/finger and mouse drawing canvas (`S` shortcut on desktop).
+- **High-Contrast Themes**: Deep Obsidian/Navy Dark Mode + Crisp Bordered Light Mode.
 
-## Zero-Installation GitHub Deployment (No Local Node/npm Needed)
-1. Unzip this bundle and create a new repository on GitHub (e.g., `aptitude-trainer`).
-2. On your GitHub repository page, click **Add file → Upload files** and drag all extracted files/folders (`index.html`, `style.css`, `manifest.json`, `sw.js`, `js/`, `assets/`, `README.md`) directly in your browser, then click **Commit changes**.
-3. Go to **Settings → Pages → Build and deployment → Source: Deploy from a branch (`main` / `/root`)** and click **Save**. Your live website & installable mobile PWA will go live automatically!
-4. **Optional Android `.apk` / `.aab` (No Local Android Studio):** Paste your live GitHub Pages URL into [PWABuilder](https://www.pwabuilder.com/) in your browser to download a Play Store–ready Android package.
+## Zero-Local-Install Deployment (GitHub Only)
+1. Create a new repository on GitHub (e.g., `aptiforge`).
+2. Click **Add file → Upload files** in your browser and drag all extracted files/folders into the repository, then commit.
+3. **Host Live Website + Mobile PWA**:
+   - **GitHub Pages**: Go to `Settings → Pages → Source: Deploy from a branch (main / root)` → Save. Your live website & installable mobile app URL will be ready in ~60 seconds.
+   - **Vercel**: Import the GitHub repo on Vercel with Framework Preset set to **Other** (no build command needed).
+4. **Package Android `.apk` / Play Store `.aab` in the Cloud**:
+   - Paste your live GitHub Pages or Vercel URL into [PWABuilder](https://www.pwabuilder.com/) to generate a Google Play–ready Android package directly in your browser.
