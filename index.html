@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#060913" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>QuantPulse — Aptitude & Logical Reasoning Trainer</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-6">
+
+  <!-- Desktop & Mobile Top Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <button data-nav="home" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <img src="./assets/icon-192.png" alt="QuantPulse" class="w-8 h-8 rounded-lg border border-[var(--border-strong)]" />
+        <div>
+          <span class="font-bold tracking-tight text-base sm:text-lg block leading-none">QuantPulse</span>
+          <span class="text-[11px] text-[var(--text-muted)] hidden sm:inline">Procedural Aptitude & Speed Trainer</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1.5" id="desktop-nav">
+        <button data-nav="home" class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Home</button>
+        <button data-nav="sprint" class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">⚡ 60s Sprint</button>
+        <button data-nav="practice" class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Practice Topics</button>
+        <button data-nav="mocks" class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Company Mocks</button>
+        <button data-nav="stats" class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Speed Analytics</button>
+      </nav>
+
+      <!-- Right Controls: Streak, Scratchpad, Install PWA, Theme -->
+      <div class="flex items-center gap-2">
+        <div class="px-2.5 py-1 rounded-lg bg-[var(--warning-soft)] border border-[var(--warning)]/30 text-xs font-semibold flex items-center gap-1" title="Daily Practice Streak">
+          <span>🔥</span>
+          <span id="header-streak">0</span>
+        </div>
+
+        <button id="toggle-scratchpad-btn" class="qp-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5" title="Open Rough-Work Scratchpad (Shortcut: S)">
+          <span>✏️</span>
+          <span class="hidden sm:inline">Rough Pad</span>
+        </button>
+
+        <button id="install-pwa-btn" class="hidden qp-btn-primary px-2.5 py-1.5 rounded-lg text-xs font-semibold">
+          Install App
+        </button>
+
+        <button id="theme-toggle-btn" class="qp-btn-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm" title="Switch Dark / Light Theme">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 pb-6">
+    <div id="app-view"></div>
+  </main>
+
+  <!-- Rough-Work Scratchpad Drawer / Modal (Works on Mobile Touch & Desktop Mouse) -->
+  <div id="scratchpad-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="qp-card w-full md:max-w-xl rounded-t-2xl md:rounded-2xl overflow-hidden flex flex-col">
+      <div class="px-4 py-3 border-b border-[var(--border-color)] flex items-center justify-between bg-[var(--bg-secondary)]">
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-sm">✏️ Rough-Work Scratchpad</span>
+          <span class="text-xs text-[var(--text-muted)]">(Finger / Mouse)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button data-pad-color="#38bdf8" class="w-5 h-5 rounded-full bg-[#38bdf8] border-2 border-white"></button>
+          <button data-pad-color="#10b981" class="w-5 h-5 rounded-full bg-[#10b981] border border-white/40"></button>
+          <button data-pad-color="#f59e0b" class="w-5 h-5 rounded-full bg-[#f59e0b] border border-white/40"></button>
+          <button data-pad-color="#ef4444" class="w-5 h-5 rounded-full bg-[#ef4444] border border-white/40"></button>
+          <button id="pad-undo-btn" class="qp-btn-secondary px-2 py-1 rounded text-xs ml-1">Undo</button>
+          <button id="pad-clear-btn" class="qp-btn-secondary px-2 py-1 rounded text-xs">Clear</button>
+          <button id="close-scratchpad-btn" class="qp-btn-secondary px-2.5 py-1 rounded text-xs font-bold">✕</button>
+        </div>
+      </div>
+      <div class="bg-[var(--bg-primary)] relative">
+        <canvas id="scratchpad-canvas" class="w-full h-72 md:h-80 block cursor-crosshair touch-none"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Thumb-Friendly Bottom Navigation Bar -->
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-color)] bg-[var(--bg-secondary)]/95 backdrop-blur grid grid-cols-5 h-16">
+    <button data-nav="home" class="nav-item flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+      <span class="text-base">🏠</span>
+      <span>Home</span>
+    </button>
+    <button data-nav="sprint" class="nav-item flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+      <span class="text-base">⚡</span>
+      <span>60s Sprint</span>
+    </button>
+    <button data-nav="practice" class="nav-item flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+      <span class="text-base">🧠</span>
+      <span>Topics</span>
+    </button>
+    <button data-nav="mocks" class="nav-item flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+      <span class="text-base">🎯</span>
+      <span>Mocks</span>
+    </button>
+    <button data-nav="stats" class="nav-item flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+      <span class="text-base">📊</span>
+      <span>Stats</span>
+    </button>
+  </nav>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "QuantPulse \u2014 Aptitude & Logical Reasoning Trainer",
+  "short_name": "QuantPulse",
+  "description": "Zero-build procedural aptitude, mental math speed sprints, 15-second shortcuts, and company placement mock tests.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060913",
+  "theme_color": "#060913",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
